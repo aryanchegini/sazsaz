@@ -1,0 +1,132 @@
+---
+import Page from '../layouts/Page.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Page title="About" description="About Alireza Keshavarz, teacher, repairer and player of Persian instruments in north London.">
+  <div class="site-wrap">
+    <SiteHeader variant="compact" />
+
+    <!-- Title block -->
+    <section class="hero">
+      <p class="section-label">About</p>
+      <h1 class="serif" style="font-size:32px;font-weight:500;color:var(--accent);margin-bottom:0.25rem;">
+        Alireza Keshavarz
+      </h1>
+      <p class="farsi" style="font-size:20px;color:var(--text-secondary);margin-bottom:0.4rem;">استاد علیرضا کشاورز</p>
+
+      <p class="hero-sub">Teacher, repairer and player of Persian instruments. Practitioner of the Persian Radif.</p>
+    </section>
+
+    <!-- In my own words -->
+    <section class="section">
+      <p class="section-label">In my own words</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        I am a Persian tar and setar instructor, performer, and specialist in the repair and restoration of traditional musical instruments. I began studying the tar at an early age and continued my training under several distinguished masters of Persian classical music. After years of study and performance, I established my own tar and setar classes in 1999.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        Since moving to the United Kingdom in 2001, I have continued teaching in London, where I've taught students from many different cultural backgrounds: Persian speakers, as well as learners from the UK, France, Italy, Uzbekistan, Japan and elsewhere, ranging in age from young children to adults.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        Alongside teaching, I have many years of experience in the repair and restoration of traditional instruments. My work covers a wide range of Iranian instruments, including the tar, setar, santur, kamancheh, tanbur and tonbak, as well as the Turkish saz (bağlama). To deepen my knowledge of instrument making, I completed a one-year course in violin making in Cambridge, gaining valuable experience in the construction and restoration of string instruments.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;">
+        I have also taught at several respected Iranian institutions in London, including MTO College and Andisheh School.
+      </p>
+    </section>
+
+    <!-- The setting -->
+    <section class="section">
+      <p class="section-label">The setting</p>
+      <h2 class="serif" style="font-size:22px;font-weight:500;color:var(--accent);margin-bottom:0.5rem;">
+        A small space full of instruments
+      </h2>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        <!-- TODO: pending content from Ostad — 2 sentences about the room -->
+        Two sentences about the room. What it feels like to walk in, what's hanging on the walls, the rugs.
+      </p>
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:start;">
+        <!-- TODO: pending content from Ostad — wide shot of the room -->
+        <div class="placeholder" style="height:220px;cursor:zoom-in;" data-lightbox="">
+          [ wide shot of the room ]
+        </div>
+        <div style="display:grid;gap:10px;">
+          <!-- TODO: pending content from Ostad — detail photo 1 -->
+          <div class="placeholder" style="height:105px;cursor:zoom-in;" data-lightbox="">
+            [ detail 1 ]
+          </div>
+          <!-- TODO: pending content from Ostad — detail photo 2 -->
+          <div class="placeholder" style="height:105px;cursor:zoom-in;" data-lightbox="">
+            [ detail 2 ]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I teach -->
+    <section class="section">
+      <p class="section-label">How I teach</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        In my view, our classes are not just about learning a few pieces or working through one book after another. Instead, we develop several aspects of the music at the same time. This takes the lessons beyond one-dimensional learning towards a fuller, almost academic education, where different topics grow alongside one another.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        To do this we naturally work from more than one book at once. This is not a sign of a lack of focus, but a more complete and structured path. The threads we work on together include:
+      </p>
+      <ul style="list-style:none;border:0.5px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.75rem 1rem;display:flex;flex-direction:column;gap:0.5rem;">
+        {[
+          'Basic music theory',
+          'Right-hand (plectrum) technique and left-hand usage',
+          'Iranian repertoire, from simple pieces to more advanced ones',
+          'Right-hand techniques: different strokes, tremolo (riz), dorāb and more',
+          'Left-hand techniques: trills, ornaments and articulation',
+          'The important figures of Iranian music, and the history of the radif and the dastgāh (modal system)',
+          'The structure of the instrument and basic maintenance, in the workshop',
+        ].map((point) => (
+          <li style="font-size:13px;color:var(--text-secondary);">· {point}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" style="text-align:center;">
+      <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">
+        Come for a lesson, or to look at an instrument
+      </p>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
+        07490 190018 · saz.saz89@yahoo.co.uk
+      </p>
+      <a href="/contact" class="btn-primary">Get in touch</a>
+    </section>
+
+    <SiteFooter />
+  </div>
+
+  <dialog id="lightbox" style="border:none;background:rgba(0,0,0,0.92);padding:0;max-width:100vw;max-height:100vh;width:100%;height:100%;">
+    <button id="lightbox-close" aria-label="Close" style="position:fixed;top:1rem;right:1rem;background:none;border:none;color:white;font-size:28px;cursor:pointer;line-height:1;">&#x2715;</button>
+    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+      <img id="lightbox-img" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;" />
+    </div>
+  </dialog>
+</Page>
+
+<style>dialog::backdrop { background: rgba(0,0,0,0.85); }</style>
+
+<script>
+  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const closeBtn    = document.getElementById('lightbox-close');
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const src = el.dataset.lightbox ?? '';
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = el.getAttribute('alt') ?? '';
+      lightbox.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => lightbox.close());
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+</script>

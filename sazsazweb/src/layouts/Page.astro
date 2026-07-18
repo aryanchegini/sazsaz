@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Optional page-specific JSON-LD (e.g. Product on instrument pages). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Optional social-share image path (defaults to the site OG image). */
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'Persian music lessons, instruments and repairs in north London.',
+  jsonLd,
+  ogImage = '/og-image.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+
+// Site-wide business identity — helps Google show Saz Saz as a local music
+// school with contact details, location and the services offered.
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': ['MusicSchool', 'LocalBusiness'],
+  name: 'Saz Saz',
+  description: 'Persian and Turkish music lessons, instruments for sale, and instrument repairs in north London.',
+  url: 'https://sazsaz.com',
+  telephone: '+44 7490 190018',
+  email: 'saz.saz89@yahoo.co.uk',
+  areaServed: 'London',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'London',
+    addressRegion: 'North London',
+    addressCountry: 'GB',
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'Alireza Keshavarz',
+  },
+  knowsAbout: ['Persian classical music', 'tar', 'setar', 'santur', 'tonbak', 'daf', 'saz', 'bağlama'],
+};
+
+const structuredData = jsonLd
+  ? [businessJsonLd, ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd])]
+  : [businessJsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title === 'Home' ? 'Saz Saz · Persian Music School · North London' : `${title} · Saz Saz`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Saz Saz" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content={ogImageURL} />
+
+    <!-- Twitter card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Structured data (JSON-LD) -->
+    {structuredData.map((data) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(data)} />
+    ))}
+
+    <!-- Fonts: Cormorant Garamond (serif) + Amiri (Farsi calligraphic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="palette-green">
+    <slot />
+  </body>
+</html>

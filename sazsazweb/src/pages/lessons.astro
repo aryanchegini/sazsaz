@@ -1,0 +1,139 @@
+---
+import Page from '../layouts/Page.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const instruments = [
+  { en: 'Tar',    fa: 'تار' },
+  { en: 'Setar',  fa: 'سه‌تار' },
+  { en: 'Santur', fa: 'سنتور' },
+  { en: 'Tonbak', fa: 'تنبک' },
+  { en: 'Daf',    fa: 'دف' },
+  { en: 'Saz / Bağlama', fa: 'ساز' },
+];
+---
+
+<Page title="Lessons" description="One-to-one Persian music lessons in north London with Alireza Keshavarz. Tar, setar, santur, tonbak, daf and saz.">
+  <div class="site-wrap">
+    <SiteHeader variant="compact" />
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Lessons</h1>
+      <p class="hero-sub">
+        One-to-one tuition in Persian and Turkish instruments, for adults and children, beginners and returning players, in person in north London or online.
+      </p>
+    </section>
+
+    <!-- Instruments taught -->
+    <section class="section">
+      <p class="section-label">Instruments taught</p>
+      <div class="grid-3" style="gap:10px;">
+        {instruments.map(({ en, fa }) => (
+          <div class="card" style="padding:0.75rem 1rem;text-align:center;">
+            <p style="font-size:14px;font-weight:500;color:var(--text-primary);">{en}</p>
+            <p class="farsi" style="font-size:16px;color:var(--text-secondary);margin-top:2px;">{fa}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Bağlama for Adults — featured course -->
+    <section class="section">
+      <div class="card" style="background:var(--accent-soft);border:0.5px solid var(--accent);border-radius:var(--radius-md);padding:1.25rem 1.5rem;">
+        <p style="font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.5rem;">New · for beginners</p>
+        <h2 class="serif" style="font-size:24px;font-weight:500;color:var(--accent);margin-bottom:0.1rem;">Bağlama for Adults</h2>
+        <p style="font-size:15px;font-style:italic;color:var(--text-secondary);margin-bottom:0.75rem;">Turkish folk music in simple steps</p>
+        <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+          A relaxed, step-by-step course for adults who want to play Turkish folk music on the bağlama (saz), with no experience needed. You'll be making music from the very first lesson, learning well-loved türküs and folk melodies at a comfortable pace. Along the way you'll pick up right-hand (mızrap) technique, simple tunes and a real feel for the instrument, in a friendly one-to-one setting.
+        </p>
+        <a href="/contact?instrument=Ba%C4%9Flama%20for%20Adults" class="btn-primary">Enquire about bağlama lessons</a>
+      </div>
+    </section>
+
+    <!-- How lessons work -->
+    <section class="section">
+      <p class="section-label">How lessons work</p>
+      <div class="grid-3" style="gap:16px;align-items:start;">
+        <div class="card" style="padding:0.75rem 1rem;text-align:center;">
+          <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">One to one</p>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+            Every lesson is one student, one hour, with my full attention.
+          </p>
+        </div>
+        <div class="card" style="padding:0.75rem 1rem;text-align:center;">
+          <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">In person or online</p>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+            In person in north London, or over video for students further away.
+          </p>
+        </div>
+        <div class="card" style="padding:0.75rem 1rem;text-align:center;">
+          <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">Children welcome</p>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+            <!-- TODO: pending content from Ostad — exact qualification name and wording -->
+            I hold a formal qualification in teaching music to children. Lessons are paced for young learners.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fees -->
+    <section class="section">
+      <p class="section-label">Fees</p>
+      <table class="spec-table" style="margin-bottom:0.75rem;">
+        <tbody>
+          {[
+            { label: 'Single lesson · 1 hour', price: '£XX' },
+            { label: 'Block of 4 lessons',      price: '£XX' },
+            { label: 'Children (under 16)',      price: '£XX' },
+            { label: 'Online lessons',           price: '£XX' },
+          ].map(({ label, price }) => (
+            /* TODO: pending content from Ostad — real fee prices */
+            <tr style="border-bottom:0.5px solid var(--border-tertiary);">
+              <td style="padding:10px 0;color:var(--text-primary);">{label}</td>
+              <td style="padding:10px 0;text-align:right;color:var(--text-secondary);">{price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--text-tertiary);">
+        Payment by PayPal, bank transfer or cash on the day. See the <a href="/contact" style="color:var(--text-info);">contact page</a> to pay online.
+      </p>
+    </section>
+
+    <!-- What your first month looks like -->
+    <section class="section">
+      <p class="section-label">What your first months look like</p>
+      <h2 class="serif" style="font-size:22px;font-weight:500;color:var(--accent);margin-bottom:0.75rem;">
+        If you've never played before
+      </h2>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        No previous musical experience is required. Lessons begin with the basics of music theory and instrument technique, presented in a clear, easy-to-understand way. From the very first sessions, students learn familiar melodies and enjoyable Persian songs, so you experience the pleasure of playing right away.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
+        As you progress, we develop proper right-hand and left-hand technique while expanding your repertoire with traditional and contemporary Persian pieces. With regular practice, most beginners can play several Iranian tasnifs and songs within the first three months, building both confidence and a strong foundation for what comes next.
+      </p>
+      <ul style="list-style:none;border:0.5px solid var(--border-tertiary);border-radius:var(--radius-md);padding:0.75rem 1rem;display:flex;flex-direction:column;gap:0.5rem;">
+        {[
+          'Lesson 1: the basics of music theory, posture and holding the instrument',
+          'Lesson 2: your first right-hand (mezrab) strokes and first sounds',
+          'Lesson 3: short phrases and a simple, familiar melody',
+          'Lesson 4: building on the mezrab work towards your first complete piece',
+        ].map((lesson) => (
+          <li style="font-size:13px;color:var(--text-secondary);">· {lesson}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" style="text-align:center;">
+      <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">Try a first lesson</p>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
+        Get in touch and I'll arrange a time. I'm happy to have a chat first if you're unsure which instrument suits you.
+      </p>
+      <a href="/contact" class="btn-primary">Get in touch</a>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Page>

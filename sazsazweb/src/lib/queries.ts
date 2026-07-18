@@ -1,0 +1,127 @@
+import { sanityClient, sanityConfigured } from './sanity';
+import {
+  instruments as mockInstruments,
+  availableInstruments as mockAvailable,
+  pastInstruments as mockPast,
+} from '../data/instruments';
+import type { Instrument } from '../data/instruments';
+import { mockRepairs } from '../data/repairs';
+import type { RepairJob } from '../data/repairs';
+
+// Shape returned from Sanity — mapped to the same Instrument type
+function fromSanity(doc: Record<string, unknown>): Instrument {
+  return {
+    title:            doc.title as string,
+    slug:             doc.slug as string,
+    family:           doc.family as Instrument['family'],
+    status:           doc.status as Instrument['status'],
+    shortDescription: (doc.shortDescription as string) ?? '',
+    description:      (doc.description as string) ?? '',
+    specs:            (doc.specs as Instrument['specs']) ?? {},
+    audioClip:        doc.audioClipUrl as string | undefined,
+    soldYear:         doc.soldYear as number | undefined,
+    publishedAt:      doc.publishedAt as string,
+    // Attach raw Sanity image array so components can call urlFor()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    photos:           doc.photos as any,
+  };
+}
+
+export async function getAllAvailable(): Promise<Instrument[]> {
+  if (!sanityConfigured) return mockAvailable;
+  const docs = await sanityClient.fetch<Record<string, unknown>[]>(`
+    *[_type == "instrument" && status != "sold"]
+    | order(publishedAt desc) {
+      title,
+      "slug": slug.current,
+      family,
+      status,
+      shortDescription,
+      photos,
+      publishedAt
+    }
+  `);
+  return docs.map(fromSanity);
+}
+
+export async function getAllPast(): Promise<Instrument[]> {
+  if (!sanityConfigured) return mockPast;
+  const docs = await sanityClient.fetch<Record<string, unknown>[]>(`
+    *[_type == "instrument" && status == "sold"]
+    | order(soldYear desc) {
+      title,
+      "slug": slug.current,
+      family,
+      status,
+      shortDescription,
+      soldYear,
+      photos
+    }
+  `);
+  return docs.map(fromSanity);
+}
+
+export async function getAllSlugs(): Promise<string[]> {
+  if (!sanityConfigured) return mockInstruments.map((i) => i.slug);
+  const docs = await sanityClient.fetch<{ slug: string }[]>(`
+    *[_type == "instrument"] { "slug": slug.current }
+  `);
+  return docs.map((d) => d.slug);
+}
+
+export async function getInstrumentBySlug(slug: string): Promise<Instrument | null> {
+  if (!sanityConfigured) return mockInstruments.find((i) => i.slug === slug) ?? null;
+  const doc = await sanityClient.fetch<Record<string, unknown> | null>(`
+    *[_type == "instrument" && slug.current == $slug][0] {
+      title,
+      "slug": slug.current,
+      family,
+      status,
+      shortDescription,
+      description,
+      photos,
+      "audioClipUrl": audioClip.asset->url,
+      specs,
+      soldYear,
+      publishedAt
+    }
+  `, { slug });
+  return doc ? fromSanity(doc) : null;
+}
+
+export async function getRepairs(): Promise<RepairJob[]> {
+  if (!sanityConfigured) return mockRepairs;
+  const docs = await sanityClient.fetch<Record<string, unknown>[]>(`
+    *[_type == "repair"] | order(year desc) {
+      title,
+      year,
+      description,
+      beforeImage,
+      afterImage
+    }
+  `);
+  return docs.map((d) => ({
+    title:       d.title as string,
+    year:        d.year as number,
+    description: d.description as string | undefined,
+    beforeImage: d.beforeImage,
+    afterImage:  d.afterImage,
+  }));
+}
+
+export async function getFeaturedInstruments(count = 3): Promise<Instrument[]> {
+  if (!sanityConfigured) return mockAvailable.slice(0, count);
+  const docs = await sanityClient.fetch<Record<string, unknown>[]>(`
+    *[_type == "instrument" && status == "available"]
+    | order(publishedAt desc) [0...$count] {
+      title,
+      "slug": slug.current,
+      family,
+      status,
+      shortDescription,
+      photos,
+      publishedAt
+    }
+  `, { count });
+  return docs.map(fromSanity);
+}

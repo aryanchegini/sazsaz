@@ -1,0 +1,147 @@
+---
+import Page from '../layouts/Page.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getRepairs } from '../lib/queries';
+import { urlFor } from '../lib/sanity';
+
+// TODO: pending content from Ostad — real list of services and descriptions
+const repairServices = [
+  { title: 'Skin replacement',   desc: 'Tar, kamancheh, tonbak. New skin fitted and tuned to the body.' },
+  { title: 'Peg & tuning work',  desc: 'Slipping pegs reshaped or replaced, pegbox repaired, strings re-set.' },
+  { title: 'Cracks & body work', desc: 'Body cracks closed, finish restored, bridges re-cut and re-positioned.' },
+  { title: 'Full restoration',   desc: 'Older instruments brought back to playing condition. Full strip, repair, setup.' },
+];
+
+const pastWork = await getRepairs();
+---
+
+<Page title="Repairs" description="Persian instrument repairs and restoration in north London. Skins, pegs, cracks, full restorations.">
+  <div class="site-wrap">
+    <SiteHeader variant="compact" />
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Repairs &amp; restoration</h1>
+      <p class="hero-sub">
+        Persian and Turkish instruments restored properly. Skins, pegs, faces, bridges, cracks, full restorations. Bring it in for a look.
+      </p>
+    </section>
+
+    <!-- What gets repaired -->
+    <section class="section">
+      <p class="section-label">What gets repaired</p>
+      <!-- TODO: pending content from Ostad — real list of services and descriptions -->
+      <div class="grid-2" style="gap:12px;">
+        {repairServices.map(({ title, desc }) => (
+          <div class="card" style="padding:1rem;">
+            <p style="font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">{title}</p>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <p class="section-label">How it works</p>
+      <div class="grid-3" style="gap:12px;">
+        {[
+          { step: '1', title: 'Bring it in',        desc: 'Get in touch first, then bring the instrument to me in north London.' },
+          { step: '2', title: 'Quote & timeline',   desc: "I'll look it over and tell you what's needed, the cost, and how long." },
+          { step: '3', title: 'Collect when ready', desc: "I'll let you know when it's done. Payment on collection or via PayPal." },
+        ].map(({ step, title, desc }) => (
+          <div>
+            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:0.25rem;">{step}</p>
+            <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">{title}</p>
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Past work — expandable before & after gallery -->
+    <section class="section">
+      <p class="section-label">Past work</p>
+      <h2 class="serif" style="font-size:22px;font-weight:500;color:var(--accent);margin-bottom:0.5rem;">A few recent restorations</h2>
+      <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Click any job to see the before and after.</p>
+      <!-- TODO: pending content from Ostad — real before/after photos -->
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        {pastWork.map(({ title, year, beforeImage, afterImage }) => (
+          <details class="repair-entry card-bordered">
+            <summary style="padding:0.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;user-select:none;">
+              <span>
+                <span style="font-size:13px;color:var(--text-primary);font-weight:500;">{title}</span>
+                <span style="font-size:11px;color:var(--text-tertiary);margin-left:0.5rem;">{year}</span>
+              </span>
+              <span class="repair-chevron" style="font-size:11px;color:var(--text-tertiary);">&#x25BE;</span>
+            </summary>
+            <div style="padding:0 0.75rem 0.75rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div>
+                <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary);margin-bottom:4px;">Before</p>
+                {beforeImage ? (
+                  <img src={urlFor(beforeImage).width(400).height(300).fit('crop').url()} alt={`Before: ${title}`} data-lightbox={urlFor(beforeImage).width(1200).url()} style="width:100%;border-radius:4px;cursor:zoom-in;" />
+                ) : (
+                  <div class="placeholder" style="height:140px;font-size:10px;">photo pending</div>
+                )}
+              </div>
+              <div>
+                <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary);margin-bottom:4px;">After</p>
+                {afterImage ? (
+                  <img src={urlFor(afterImage).width(400).height(300).fit('crop').url()} alt={`After: ${title}`} data-lightbox={urlFor(afterImage).width(1200).url()} style="width:100%;border-radius:4px;cursor:zoom-in;" />
+                ) : (
+                  <div class="placeholder" style="height:140px;font-size:10px;">photo pending</div>
+                )}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" style="text-align:center;">
+      <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">
+        Got something that needs looking at?
+      </p>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
+        Send a photo and a short description and I'll tell you whether it can be fixed.
+      </p>
+      <a href="/contact" class="btn-primary">Get in touch</a>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Page>
+
+<!-- Lightbox -->
+<dialog id="lightbox" style="border:none;background:rgba(0,0,0,0.92);padding:0;max-width:100vw;max-height:100vh;width:100%;height:100%;">
+  <button id="lightbox-close" aria-label="Close" style="position:fixed;top:1rem;right:1rem;background:none;border:none;color:white;font-size:28px;cursor:pointer;line-height:1;">&#x2715;</button>
+  <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+    <img id="lightbox-img" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;" />
+  </div>
+</dialog>
+
+<style>
+  .repair-entry summary::-webkit-details-marker { display: none; }
+  .repair-entry[open] .repair-chevron { transform: rotate(180deg); }
+  .repair-chevron { transition: transform 0.2s ease; display: inline-block; }
+  dialog::backdrop { background: rgba(0,0,0,0.85); }
+</style>
+
+<script>
+  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const closeBtn    = document.getElementById('lightbox-close');
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
+    el.addEventListener('click', () => {
+      lightboxImg.src = el.dataset.lightbox ?? '';
+      lightboxImg.alt = el.getAttribute('alt') ?? '';
+      lightbox.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => lightbox.close());
+  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+</script>

@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  activePage?: string;
+}
+
+const { variant = 'compact', activePage = '' } = Astro.props;
+const isCompact = variant === 'compact';
+
+const fullNavLinks = [
+  { href: '/about',       label: 'About' },
+  { href: '/instruments', label: 'Instruments' },
+  { href: '/lessons',     label: 'Lessons' },
+  { href: '/repairs',     label: 'Repairs' },
+  { href: '/contact',     label: 'Contact' },
+];
+
+const compactNavLinks = [
+  { href: '/',            label: 'Home' },
+  ...fullNavLinks,
+];
+
+const navLinks = isCompact ? compactNavLinks : fullNavLinks;
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string) {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href + '/');
+}
+---
+
+<header class={isCompact ? 'site-header-compact' : 'site-header'}>
+  {isCompact ? (
+    <a href="/" aria-label="Back to home" style="text-decoration:none;color:inherit;display:inline-block;">
+      <Logo compact={isCompact} />
+    </a>
+  ) : (
+    <Logo compact={isCompact} />
+  )}
+  <nav class="nav" aria-label="Main navigation">
+    {navLinks.map(({ href, label }) => (
+      <a href={href} class={isActive(href) ? 'active' : ''}>{label}</a>
+    ))}
+  </nav>
+</header>
+
+<!-- Mobile hamburger menu -->
+<style>
+  @media (max-width: 640px) {
+    .nav {
+      gap: 14px;
+      font-size: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>

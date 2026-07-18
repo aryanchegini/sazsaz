@@ -1,0 +1,231 @@
+---
+import Page from '../../layouts/Page.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import InstrumentCard from '../../components/InstrumentCard.astro';
+import BaglamaSetup from '../../components/BaglamaSetup.astro';
+import { getAllSlugs, getInstrumentBySlug, getAllAvailable } from '../../lib/queries';
+import { urlFor } from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  const slugs = await getAllSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const instrument = await getInstrumentBySlug(slug);
+
+if (!instrument) return Astro.redirect('/instruments');
+
+const { title, family, shortDescription, description, specs, status, photos, soldYear } = instrument;
+const isSold = status === 'sold';
+
+const allAvailable = await getAllAvailable();
+const related = allAvailable
+  .filter((i) => i.family === family && i.slug !== slug)
+  .slice(0, 3);
+
+const familyLabel = family.charAt(0).toUpperCase() + family.slice(1);
+const whatsappText = encodeURIComponent(`Hi, I'm interested in the ${title} listed on your website.`);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Only the photos actually uploaded — no fixed placeholder slots.
+const photoUrls: string[] = photos?.length
+  ? photos.map((p) => urlFor(p).width(800).url())
+  : [];
+const mainPhoto = photoUrls[0] ?? null;
+const thumbs = photoUrls.slice(1);
+
+// Product structured data — lets Google show this instrument as a rich result
+// with availability. Only meaningful for pieces still for sale.
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: title,
+  description: shortDescription || description,
+  category: `${familyLabel} (Persian/Turkish instrument)`,
+  ...(photoUrls[0] ? { image: new URL(photoUrls[0], Astro.site).toString() } : {}),
+  brand: { '@type': 'Brand', name: 'Saz Saz' },
+  offers: {
+    '@type': 'Offer',
+    availability: isSold
+      ? 'https://schema.org/SoldOut'
+      : 'https://schema.org/InStock',
+    priceCurrency: 'GBP',
+    url: canonicalURL.toString(),
+    seller: { '@type': 'Organization', name: 'Saz Saz' },
+  },
+};
+---
+
+<Page
+  title={title}
+  description={`${title}, ${shortDescription}. Persian instrument for sale in north London.`}
+  jsonLd={productJsonLd}
+  ogImage={photoUrls[0] ?? undefined}
+>
+  <div class="site-wrap">
+    <SiteHeader variant="compact" />
+
+    <!-- Breadcrumb -->
+    <div style="padding:0.75rem 1.5rem;font-size:12px;color:var(--text-secondary);border-bottom:0.5px solid var(--border-tertiary);">
+      <a href="/instruments" style="color:var(--text-secondary);text-decoration:none;">All instruments</a>
+      <span style="margin:0 6px;">/</span>
+      <span>{familyLabel}</span>
+    </div>
+
+    <!-- Two-column layout -->
+    <section class="section-lg">
+      <div class="product-layout">
+
+        <!-- Left: photo gallery -->
+        <div>
+          {mainPhoto ? (
+            <img
+              src={mainPhoto}
+              alt={title}
+              class="main-photo"
+              data-lightbox={mainPhoto}
+              style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-md);margin-bottom:10px;cursor:zoom-in;"
+            />
+          ) : (
+            <div class="placeholder" style="aspect-ratio:4/5;margin-bottom:10px;">
+              {/* No photos uploaded yet */}
+              [ photo coming soon ]
+            </div>
+          )}
+          {thumbs.length > 0 && (
+            <div style={`display:grid;grid-template-columns:repeat(${Math.min(thumbs.length, 4)},1fr);gap:6px;`}>
+              {thumbs.map((url, i) => (
+                <img
+                  src={url}
+                  alt={`${title}, view ${i + 2}`}
+                  data-lightbox={url}
+                  style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;cursor:zoom-in;"
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <!-- Right: info -->
+        <div>
+          <p class="section-label" style="display:flex;align-items:center;justify-content:space-between;">
+            <span>{familyLabel}</span>
+            {isSold && <span style="background:var(--text-tertiary);color:white;font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">Sold</span>}
+          </p>
+          <h1 class="serif" style="font-size:26px;font-weight:500;color:var(--accent);margin-bottom:0.25rem;">{title}</h1>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
+            {isSold
+              ? `Sold${soldYear ? ` · ${soldYear}` : ''} · This piece has found a new home.`
+              : `Restored by me · available`}
+          </p>
+
+          <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.25rem;">
+            {/* TODO: pending content from Ostad — description paragraph */}
+            {description}
+          </p>
+
+          <!-- Specs table -->
+          {Object.values(specs).some(Boolean) && (
+            <div style="margin-bottom:1.25rem;">
+              <p class="section-label">Specifications</p>
+              <table class="spec-table">
+                <tbody>
+                  {specs.body      && <tr><td>Body</td><td>{specs.body}</td></tr>}
+                  {specs.neck      && <tr><td>Neck</td><td>{specs.neck}</td></tr>}
+                  {specs.face      && <tr><td>Face</td><td>{specs.face}</td></tr>}
+                  {specs.maker     && <tr><td>Maker</td><td>{specs.maker}</td></tr>}
+                  {specs.condition && <tr><td>Condition</td><td>{specs.condition}</td></tr>}
+                  {specs.includes  && <tr><td>Includes</td><td>{specs.includes}</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {isSold ? (
+            <div class="card" style="padding:1rem;text-align:center;">
+              <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+                This instrument has been sold. Get in touch if you're looking for something similar.
+              </p>
+              <a href="/contact" class="btn-primary" style="display:inline-block;margin-top:0.75rem;">Get in touch</a>
+            </div>
+          ) : (
+            <>
+              <div style="display:flex;gap:10px;margin-bottom:0.75rem;flex-wrap:wrap;">
+                <a href={`/contact?instrument=${encodeURIComponent(title)}`} class="btn-primary" style="flex:1;text-align:center;min-width:160px;">
+                  Enquire about this {familyLabel.toLowerCase()}
+                </a>
+                <a
+                  href={`https://wa.me/447490190018?text=${whatsappText}`}
+                  class="btn-outline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >WhatsApp</a>
+              </div>
+              <p style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">
+                I'll reply within a day or two with the price and to arrange a visit. Collection from north London.
+              </p>
+            </>
+          )}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bağlama professional-setup copy — saz only -->
+    {family === 'saz' && <BaglamaSetup variant="full" />}
+
+    <!-- Related instruments -->
+    {related.length > 0 && (
+      <section class="section">
+        <p class="section-label">Other {familyLabel.toLowerCase()}s available</p>
+        <div class="grid-3">
+          {related.map((r) => <InstrumentCard instrument={r} />)}
+        </div>
+      </section>
+    )}
+
+    <SiteFooter />
+  </div>
+
+  <!-- Lightbox dialog -->
+  <dialog id="lightbox" style="border:none;background:rgba(0,0,0,0.92);padding:0;max-width:100vw;max-height:100vh;width:100%;height:100%;">
+    <button id="lightbox-close" aria-label="Close" style="position:fixed;top:1rem;right:1rem;background:none;border:none;color:white;font-size:28px;cursor:pointer;line-height:1;">&#x2715;</button>
+    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+      <img id="lightbox-img" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;" />
+    </div>
+  </dialog>
+</Page>
+
+<style>
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (max-width: 640px) {
+    .product-layout { grid-template-columns: 1fr; }
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.85); }
+</style>
+
+<script>
+  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const closeBtn    = document.getElementById('lightbox-close');
+
+  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
+    el.addEventListener('click', () => {
+      lightboxImg.src = el.dataset.lightbox ?? '';
+      lightboxImg.alt = el.getAttribute('alt') ?? '';
+      lightbox.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => lightbox.close());
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+</script>

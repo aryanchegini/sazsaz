@@ -1,0 +1,26 @@
+{
+  "name": "sazsaz-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Saz Saz content studio (Sanity)",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "deploy-graphql": "sanity graphql deploy"
+  },
+  "dependencies": {
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.5.0",
+    "@sanity/vision": "^6.5.0",
+    "styled-components": "^6.1.15"
+  },
+  "devDependencies": {
+    "@sanity/eslint-config-studio": "^6.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

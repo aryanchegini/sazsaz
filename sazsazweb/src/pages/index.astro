@@ -1,0 +1,84 @@
+---
+import Page from '../layouts/Page.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HafezBand from '../components/HafezBand.astro';
+import InstrumentCard from '../components/InstrumentCard.astro';
+import { getFeaturedInstruments } from '../lib/queries';
+
+const featured = await getFeaturedInstruments(3);
+---
+
+<Page title="Home" description="Persian music lessons, instruments and repairs in north London. Tar, setar, santur, tonbak, daf and saz.">
+  <div class="site-wrap">
+    <SiteHeader variant="full" />
+
+    <!-- Hero -->
+    <section class="home-hero">
+      <div class="home-hero-overlay">
+        <h1 class="serif home-hero-title">Persian music lessons, instruments and repairs</h1>
+        <p class="home-hero-sub">North London · Tar, setar, santur, tonbak, daf, saz</p>
+        <a href="/instruments" class="btn-primary">Browse instruments</a>
+      </div>
+    </section>
+
+    <HafezBand />
+
+    <!-- A short word from me -->
+    <section class="section">
+      <p class="section-label">A short word from me</p>
+      <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">Alireza Keshavarz</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:0.75rem;">
+        I'm a Persian tar and setar instructor, performer, and restorer of traditional instruments. I trained under several masters of Persian classical music and have been teaching for over twenty years, establishing my own classes in 1999 and continuing in London since 2001.
+      </p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:0.75rem;">
+        What I love most is sharing this tradition with students of every age and background, from complete beginners to returning players.
+      </p>
+      <a href="/about" style="font-size:13px;color:var(--text-info);text-decoration:none;">Read more</a>
+    </section>
+
+    <!-- Featured instruments -->
+    <section class="section">
+      <p class="section-label">Featured instruments</p>
+      <div class="grid-3" style="margin-bottom:1rem;">
+        {featured.map((instrument) => (
+          <InstrumentCard instrument={instrument} />
+        ))}
+      </div>
+      <a href="/instruments" style="font-size:13px;color:var(--text-info);text-decoration:none;">See all instruments</a>
+    </section>
+
+    <!-- Lessons & Repairs -->
+    <section class="section">
+      <p class="section-label">Lessons &amp; Repairs</p>
+      <div class="grid-2">
+        <div class="card" style="padding:1rem;">
+          <p class="serif" style="font-size:17px;color:var(--accent);margin-bottom:0.4rem;">Lessons</p>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:0.75rem;">
+            One-to-one tuition in Persian instruments for adults and children, in person or online.
+          </p>
+          <a href="/lessons" style="font-size:12px;color:var(--text-info);text-decoration:none;">See lessons</a>
+        </div>
+        <div class="card" style="padding:1rem;">
+          <p class="serif" style="font-size:17px;color:var(--accent);margin-bottom:0.4rem;">Repairs</p>
+          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-bottom:0.75rem;">
+            Restoration and repair of Persian instruments and other strings.
+          </p>
+          <a href="/repairs" style="font-size:12px;color:var(--text-info);text-decoration:none;">See repairs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section" style="text-align:center;">
+      <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">Come and see me in north London</p>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
+        <!-- TODO: pending content from Ostad — phone and email -->
+        07490 190018 · saz.saz89@yahoo.co.uk
+      </p>
+      <a href="/contact" class="btn-primary">Get in touch</a>
+    </section>
+
+    <SiteFooter />
+  </div>
+</Page>
