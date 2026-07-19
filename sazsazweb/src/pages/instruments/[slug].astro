@@ -43,7 +43,7 @@ const productJsonLd = {
   '@type': 'Product',
   name: title,
   description: shortDescription || description,
-  category: `${familyLabel} (Persian/Turkish instrument)`,
+  category: `${familyLabel} (Persian instrument)`,
   ...(photoUrls[0] ? { image: new URL(photoUrls[0], Astro.site).toString() } : {}),
   brand: { '@type': 'Brand', name: 'Saz Saz' },
   offers: {
