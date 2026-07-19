@@ -15,6 +15,10 @@ dist/
 # large local design source (not needed to build the site)
 assets/
 
+# internal working material — kept locally, not part of the app
+instructions/
+SETUP.md
+
 # logs
 *.log
 npm-debug.log*
