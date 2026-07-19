@@ -44,7 +44,7 @@ const families = [
 
     <!-- Available now -->
     <section class="section">
-      <p class="section-label">Available now ({availableInstruments.length} {availableInstruments.length === 1 ? 'piece' : 'pieces'})</p>
+      <p class="section-label" id="available-label">Available now ({availableInstruments.length} {availableInstruments.length === 1 ? 'piece' : 'pieces'})</p>
       <div class="grid-3" id="instrument-grid">
         {availableInstruments.map((instrument) => (
           <InstrumentCard instrument={instrument} />
@@ -76,6 +76,7 @@ const families = [
   const pills     = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
   const cards     = document.querySelectorAll<HTMLElement>('.instrument-card');
   const noResults = document.getElementById('no-results');
+  const availableLabel = document.getElementById('available-label');
 
   function applyFilter(filter: string) {
     let visible = 0;
@@ -84,6 +85,13 @@ const families = [
       card.style.display = match ? '' : 'none';
       if (match) visible++;
     });
+
+    // Count tracks the filtered view. When empty, hide the heading and let the
+    // friendly no-results message stand in for "Available now (0 pieces)".
+    if (availableLabel) {
+      availableLabel.style.display = visible === 0 ? 'none' : '';
+      availableLabel.textContent = `Available now (${visible} ${visible === 1 ? 'piece' : 'pieces'})`;
+    }
 
     if (noResults) {
       noResults.style.display = visible === 0 ? 'block' : 'none';
