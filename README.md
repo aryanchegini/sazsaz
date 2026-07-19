@@ -1,6 +1,6 @@
 # Saz Saz
 
-Website and content studio for **Saz Saz**, a Persian and Turkish music school in
+Website and content studio for **Saz Saz**, a Persian music school in
 north London — lessons, instruments for sale, and instrument repairs.
 
 ## Structure
