@@ -86,10 +86,10 @@ const families = [
       if (match) visible++;
     });
 
-    // Count tracks the filtered view. When empty, hide the heading and let the
-    // friendly no-results message stand in for "Available now (0 pieces)".
+    // Heading always shows for the selected category, with a matching count —
+    // including "Available now (0 pieces)" when a category has none.
     if (availableLabel) {
-      availableLabel.style.display = visible === 0 ? 'none' : '';
+      availableLabel.style.display = '';
       availableLabel.textContent = `Available now (${visible} ${visible === 1 ? 'piece' : 'pieces'})`;
     }
 
