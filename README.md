@@ -1,7 +1,13 @@
-# Saz Saz
+<p align="center">
+  <img src="sazsazweb/public/favicon.svg" alt="Saz Saz" width="88" />
+</p>
 
-Website and content studio for **Saz Saz**, a Persian music school in
-north London — lessons, instruments for sale, and instrument repairs.
+<h1 align="center">Saz Saz</h1>
+
+<p align="center">
+  Persian music school in north London —<br/>
+  lessons, instruments for sale, and instrument repairs.
+</p>
 
 ## Structure
 
