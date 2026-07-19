@@ -67,8 +67,8 @@ const pastWork = await getRepairs();
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Click any job to see the before and after.</p>
       <!-- TODO: pending content from Ostad — real before/after photos -->
       <div style="display:flex;flex-direction:column;gap:8px;">
-        {pastWork.map(({ title, year, beforeImage, afterImage }) => (
-          <details class="repair-entry card-bordered">
+        {pastWork.map(({ title, year, beforeImage, afterImage }, i) => (
+          <details class="repair-entry card-bordered" open={i < 3}>
             <summary style="padding:0.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;user-select:none;">
               <span>
                 <span style="font-size:13px;color:var(--text-primary);font-weight:500;">{title}</span>
