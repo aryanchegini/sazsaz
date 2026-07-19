@@ -20,6 +20,11 @@ if (!instrument) return Astro.redirect('/instruments');
 const { title, family, shortDescription, description, specs, status, photos, soldYear } = instrument;
 const isSold = status === 'sold';
 
+const capitalise = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+// Availability subtitle — just the status (Available / Reserved). No hardcoded
+// "restored by me"; the condition lives once, in the specs table below.
+const availabilityLine = capitalise(status);
+
 const allAvailable = await getAllAvailable();
 const related = allAvailable
   .filter((i) => i.family === family && i.slug !== slug)
@@ -118,7 +123,7 @@ const productJsonLd = {
           <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
             {isSold
               ? `Sold${soldYear ? ` · ${soldYear}` : ''} · This piece has found a new home.`
-              : `Restored by me · available`}
+              : availabilityLine}
           </p>
 
           <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.25rem;">
