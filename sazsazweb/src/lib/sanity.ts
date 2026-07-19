@@ -11,7 +11,11 @@ export const sanityClient = createClient({
   projectId: projectId ?? 'placeholder',
   dataset,
   apiVersion: '2024-01-01',
-  useCdn: true,
+  // Fetch fresh from the API, not the CDN. This is a static site: content is
+  // read once at build time, so the CDN cache buys nothing — and its few-second
+  // lag behind a publish would otherwise race the deploy-hook build, baking in
+  // stale content when Ostad publishes.
+  useCdn: false,
 });
 
 const builder = imageUrlBuilder(sanityClient);
