@@ -77,5 +77,5 @@ export const instruments: Instrument[] = [
   },
 ];
 
-export const availableInstruments = instruments.filter((i) => i.status !== 'sold');
+export const availableInstruments = instruments.filter((i) => i.status === 'available');
 export const pastInstruments = instruments.filter((i) => i.status === 'sold');

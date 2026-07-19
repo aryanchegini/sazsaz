@@ -30,7 +30,7 @@ function fromSanity(doc: Record<string, unknown>): Instrument {
 export async function getAllAvailable(): Promise<Instrument[]> {
   if (!sanityConfigured) return mockAvailable;
   const docs = await sanityClient.fetch<Record<string, unknown>[]>(`
-    *[_type == "instrument" && status != "sold"]
+    *[_type == "instrument" && status == "available"]
     | order(publishedAt desc) {
       title,
       "slug": slug.current,
@@ -63,8 +63,10 @@ export async function getAllPast(): Promise<Instrument[]> {
 
 export async function getAllSlugs(): Promise<string[]> {
   if (!sanityConfigured) return mockInstruments.map((i) => i.slug);
+  // Reserved pieces are hidden entirely, so don't generate their pages either
+  // (a reserved slug 404s until it flips back to available or moves to sold).
   const docs = await sanityClient.fetch<{ slug: string }[]>(`
-    *[_type == "instrument"] { "slug": slug.current }
+    *[_type == "instrument" && status != "reserved"] { "slug": slug.current }
   `);
   return docs.map((d) => d.slug);
 }
