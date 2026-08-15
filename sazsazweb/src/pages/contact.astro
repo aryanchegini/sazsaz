@@ -79,7 +79,6 @@ import SiteFooter from '../components/SiteFooter.astro';
           <div style="display:flex;flex-direction:column;gap:1rem;">
             <div>
               <p style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Phone</p>
-              <!-- TODO: pending content from Ostad — confirm phone number -->
               <p style="font-size:14px;color:var(--text-primary);">07490 190018</p>
             </div>
             <div>
@@ -88,7 +87,6 @@ import SiteFooter from '../components/SiteFooter.astro';
             </div>
             <div>
               <p style="font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2px;">Email</p>
-              <!-- TODO: pending content from Ostad — confirm email address -->
               <a href="mailto:saz.saz89@yahoo.co.uk" style="font-size:14px;color:var(--text-info);text-decoration:none;">saz.saz89@yahoo.co.uk</a>
             </div>
             <div class="card-bordered" style="padding:0.75rem 1rem;">
@@ -107,27 +105,24 @@ import SiteFooter from '../components/SiteFooter.astro';
       <p class="section-label">Pay for an agreed lesson or instrument</p>
       <h2 class="serif" style="font-size:20px;font-weight:500;color:var(--accent);margin-bottom:0.75rem;">Sending payment</h2>
       <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.25rem;">
-        If you've already spoken with me about a lesson, repair, or instrument and agreed a price, you can pay here by PayPal. Please include a short note (e.g. "tar enquiry", "May lessons") so I know what it's for.
+        If you've already spoken with me about a lesson, repair, or instrument and agreed a price, you can pay here by PayPal. On the PayPal page you'll be asked what the payment is for — please put a short note (e.g. "tar enquiry", "May lessons") so I know what it's for.
       </p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;">
-        <input
-          type="text"
-          placeholder="Amount (£)"
-          style="padding:10px 12px;border:0.5px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-primary);font-size:13px;color:var(--text-primary);font-family:inherit;"
-        />
-        <input
-          type="text"
-          placeholder="Note"
-          style="padding:10px 12px;border:0.5px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-primary);font-size:13px;color:var(--text-primary);font-family:inherit;"
-        />
-      </div>
-      <!-- TODO: pending content from Ostad — replace with real PayPal.me link or hosted button -->
-      <button
-        type="button"
-        style="width:100%;padding:12px;background:#FFC439;color:#142C8E;font-weight:700;font-size:14px;border:none;border-radius:var(--radius-md);cursor:pointer;"
+      <input
+        type="text"
+        id="pp-amount"
+        inputmode="decimal"
+        placeholder="Amount (£)"
+        style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:1rem;border:0.5px solid var(--border-secondary);border-radius:var(--radius-md);background:var(--bg-primary);font-size:13px;color:var(--text-primary);font-family:inherit;"
+      />
+      <a
+        id="pp-link"
+        href="https://paypal.me/sazsaz98"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display:block;box-sizing:border-box;width:100%;padding:12px;background:#FFC439;color:#142C8E;font-weight:700;font-size:14px;border-radius:var(--radius-md);text-align:center;text-decoration:none;"
       >
         Pay with PayPal
-      </button>
+      </a>
       <p style="font-size:12px;color:var(--text-tertiary);margin-top:0.75rem;">
         If you haven't spoken with me yet, please send a message first. I don't take payment without an agreed price.
       </p>
@@ -156,5 +151,17 @@ import SiteFooter from '../components/SiteFooter.astro';
   }
   if (params.get('sent') || params.get('error')) {
     history.replaceState(null, '', window.location.pathname);
+  }
+
+  // PayPal.me carries the amount as a path segment (/25.50GBP). With no amount
+  // typed the link still works — the payer just enters it on PayPal's page.
+  const ppAmount = document.getElementById('pp-amount') as HTMLInputElement | null;
+  const ppLink = document.getElementById('pp-link') as HTMLAnchorElement | null;
+  if (ppAmount && ppLink) {
+    const base = 'https://paypal.me/sazsaz98';
+    ppAmount.addEventListener('input', () => {
+      const amount = parseFloat(ppAmount.value.replace(/[^0-9.]/g, ''));
+      ppLink.href = amount > 0 ? `${base}/${amount}GBP` : base;
+    });
   }
 </script>
