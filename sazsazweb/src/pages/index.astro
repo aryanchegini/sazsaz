@@ -2,7 +2,6 @@
 import Page from '../layouts/Page.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import HafezBand from '../components/HafezBand.astro';
 import InstrumentCard from '../components/InstrumentCard.astro';
 import { getFeaturedInstruments } from '../lib/queries';
 
@@ -21,8 +20,6 @@ const featured = await getFeaturedInstruments(3);
         <a href="/instruments" class="btn-primary">Browse instruments</a>
       </div>
     </section>
-
-    <HafezBand />
 
     <!-- A short word from me -->
     <section class="section">
@@ -73,7 +70,6 @@ const featured = await getFeaturedInstruments(3);
     <section class="section" style="text-align:center;">
       <p class="serif" style="font-size:20px;color:var(--accent);margin-bottom:0.5rem;">Come and see me in north London</p>
       <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
-        <!-- TODO: pending content from Ostad — phone and email -->
         07490 190018 · saz.saz89@yahoo.co.uk
       </p>
       <a href="/contact" class="btn-primary">Get in touch</a>
