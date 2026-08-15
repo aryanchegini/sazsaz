@@ -68,7 +68,7 @@ const pastWork = await getRepairs();
       <h2 class="serif" style="font-size:22px;font-weight:500;color:var(--accent);margin-bottom:0.5rem;">A few recent restorations</h2>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Click any job to see the before and after.</p>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        {pastWork.map(({ title, year, beforeImage, afterImage }, i) => (
+        {pastWork.map(({ title, year, beforePhotos, afterPhotos }, i) => (
           <details class="repair-entry card-bordered" open={i < 1}>
             <summary style="padding:0.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;user-select:none;">
               <span>
@@ -78,22 +78,38 @@ const pastWork = await getRepairs();
               <span class="repair-chevron" style="font-size:16px;color:var(--text-tertiary);">&#x25BE;</span>
             </summary>
             <div style="padding:0 0.75rem 0.75rem;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <div>
-                <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary);margin-bottom:4px;">Before</p>
-                {beforeImage ? (
-                  <img src={urlFor(beforeImage).width(400).height(300).fit('crop').url()} alt={`Before: ${title}`} data-lightbox={urlFor(beforeImage).width(1200).url()} style="width:100%;border-radius:4px;cursor:zoom-in;" />
-                ) : (
-                  <div class="placeholder" style="height:140px;font-size:10px;">photo pending</div>
-                )}
-              </div>
-              <div>
-                <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary);margin-bottom:4px;">After</p>
-                {afterImage ? (
-                  <img src={urlFor(afterImage).width(400).height(300).fit('crop').url()} alt={`After: ${title}`} data-lightbox={urlFor(afterImage).width(1200).url()} style="width:100%;border-radius:4px;cursor:zoom-in;" />
-                ) : (
-                  <div class="placeholder" style="height:140px;font-size:10px;">photo pending</div>
-                )}
-              </div>
+              {[
+                { label: 'Before', photos: beforePhotos ?? [] },
+                { label: 'After',  photos: afterPhotos  ?? [] },
+              ].map(({ label, photos }) => (
+                <div>
+                  <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-tertiary);margin-bottom:4px;">{label}</p>
+                  {photos.length > 0 ? (
+                    <>
+                      <img
+                        src={urlFor(photos[0]).width(400).height(300).fit('crop').url()}
+                        alt={`${label}: ${title}`}
+                        data-lightbox={urlFor(photos[0]).width(1200).url()}
+                        style="width:100%;border-radius:4px;cursor:zoom-in;"
+                      />
+                      {photos.length > 1 && (
+                        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
+                          {photos.slice(1).map((photo, n) => (
+                            <img
+                              src={urlFor(photo).width(120).height(120).fit('crop').url()}
+                              alt={`${label}, photo ${n + 2}: ${title}`}
+                              data-lightbox={urlFor(photo).width(1200).url()}
+                              style="width:48px;height:48px;object-fit:cover;border-radius:3px;cursor:zoom-in;"
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div class="placeholder" style="height:140px;font-size:10px;">photo pending</div>
+                  )}
+                </div>
+              ))}
             </div>
           </details>
         ))}

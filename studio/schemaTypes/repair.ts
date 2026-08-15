@@ -29,18 +29,40 @@ export default defineType({
       description: 'A short note on what the job involved.',
     }),
     defineField({
+      name: 'beforePhotos',
+      title: 'Before photos',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      description:
+        'The first photo is shown large; any others appear as thumbnails beneath it. One is enough.',
+      validation: (rule) => rule.min(1).error('Add at least one "before" photo.'),
+    }),
+    defineField({
+      name: 'afterPhotos',
+      title: 'After photos',
+      type: 'array',
+      of: [{ type: 'image', options: { hotspot: true } }],
+      description:
+        'The first photo is shown large; any others appear as thumbnails beneath it. One is enough.',
+      validation: (rule) => rule.min(1).error('Add at least one "after" photo.'),
+    }),
+
+    // Superseded by the arrays above. Kept so jobs published before the change
+    // keep their photos — the site falls back to these when the array is empty.
+    // Hidden once empty, so new jobs never see them.
+    defineField({
       name: 'beforeImage',
-      title: 'Before photo',
+      title: 'Before photo (legacy — move it into "Before photos")',
       type: 'image',
       options: { hotspot: true },
-      validation: (rule) => rule.required(),
+      hidden: ({ value }) => !value,
     }),
     defineField({
       name: 'afterImage',
-      title: 'After photo',
+      title: 'After photo (legacy — move it into "After photos")',
       type: 'image',
       options: { hotspot: true },
-      validation: (rule) => rule.required(),
+      hidden: ({ value }) => !value,
     }),
   ],
   orderings: [
@@ -51,6 +73,11 @@ export default defineType({
     },
   ],
   preview: {
-    select: { title: 'title', subtitle: 'year', media: 'afterImage' },
+    select: { title: 'title', year: 'year', media: 'afterPhotos.0', legacyMedia: 'afterImage' },
+    prepare: ({ title, year, media, legacyMedia }) => ({
+      title,
+      subtitle: year ? String(year) : undefined,
+      media: media ?? legacyMedia,
+    }),
   },
 });

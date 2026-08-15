@@ -2,10 +2,11 @@ export interface RepairJob {
   title: string;
   year: number;
   description?: string;
+  // First photo of each set is shown large, the rest as thumbnails.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  beforeImage?: any;
+  beforePhotos?: any[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  afterImage?: any;
+  afterPhotos?: any[];
 }
 
 // TODO: pending content from Ostad — replace with real repair jobs

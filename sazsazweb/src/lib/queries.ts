@@ -98,16 +98,26 @@ export async function getRepairs(): Promise<RepairJob[]> {
       title,
       year,
       description,
-      beforeImage,
-      afterImage
+      // Jobs published before multi-photo support have a single beforeImage /
+      // afterImage instead of the arrays; wrap those so the page sees one shape.
+      "beforePhotos": select(
+        count(beforePhotos) > 0 => beforePhotos,
+        defined(beforeImage)    => [beforeImage],
+        []
+      ),
+      "afterPhotos": select(
+        count(afterPhotos) > 0 => afterPhotos,
+        defined(afterImage)    => [afterImage],
+        []
+      )
     }
   `);
   return docs.map((d) => ({
-    title:       d.title as string,
-    year:        d.year as number,
-    description: d.description as string | undefined,
-    beforeImage: d.beforeImage,
-    afterImage:  d.afterImage,
+    title:        d.title as string,
+    year:         d.year as number,
+    description:  d.description as string | undefined,
+    beforePhotos: (d.beforePhotos ?? []) as RepairJob['beforePhotos'],
+    afterPhotos:  (d.afterPhotos ?? []) as RepairJob['afterPhotos'],
   }));
 }
 
