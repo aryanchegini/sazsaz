@@ -43,24 +43,21 @@ import SiteFooter from '../components/SiteFooter.astro';
         A small space full of instruments
       </h2>
       <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
-        <!-- TODO: pending content from Ostad — 2 sentences about the room -->
-        Two sentences about the room. What it feels like to walk in, what's hanging on the walls, the rugs.
+        It is one room in north London, lined with instruments on stands and frame drums on the walls, with shelves of books and scores behind the chair where we sit. There is a rug on the floor, a music stand between us, and whatever you are learning on is usually within arm's reach.
       </p>
-      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:start;">
-        <!-- TODO: pending content from Ostad — wide shot of the room -->
-        <div class="placeholder" style="height:220px;cursor:zoom-in;" data-lightbox="">
-          [ wide shot of the room ]
-        </div>
-        <div style="display:grid;gap:10px;">
-          <!-- TODO: pending content from Ostad — detail photo 1 -->
-          <div class="placeholder" style="height:105px;cursor:zoom-in;" data-lightbox="">
-            [ detail 1 ]
-          </div>
-          <!-- TODO: pending content from Ostad — detail photo 2 -->
-          <div class="placeholder" style="height:105px;cursor:zoom-in;" data-lightbox="">
-            [ detail 2 ]
-          </div>
-        </div>
+      <div class="grid-2" style="gap:10px;align-items:start;">
+        <img
+          src="/room1.jpg"
+          alt="The teaching room: instruments on stands, shelves of books and scores, a rug on the floor"
+          data-lightbox="/room1.jpg"
+          style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-md);cursor:zoom-in;"
+        />
+        <img
+          src="/room2.jpg"
+          alt="A wall of instruments: frame drums, setars, tars and bağlamas on stands"
+          data-lightbox="/room2.jpg"
+          style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-md);cursor:zoom-in;"
+        />
       </div>
     </section>
 
