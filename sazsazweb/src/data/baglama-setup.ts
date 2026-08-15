@@ -33,6 +33,4 @@ export const baglamaSetup: Record<string, BaglamaSetupCopy> = {
       'Benim için amaç sadece bir enstrüman satmak değil; elinize aldığınız andan itibaren keyifle çalabileceğiniz, güven veren ve uzun yıllar size eşlik edecek bir bağlama sunmaktır.',
     ],
   },
-
-  // fa: TODO — add Farsi before any language switcher ships (Farsi parity required on a Persian site).
 };
