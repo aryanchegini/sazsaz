@@ -21,7 +21,7 @@ const instruments = [
     <section class="hero">
       <h1>Lessons</h1>
       <p class="hero-sub">
-        One-to-one tuition in Persian instruments and the bağlama, for adults and children, beginners and returning players, in person in north London or online.
+        One-to-one tuition in Persian instruments and the bağlama, for adults and children, beginners and returning players, in person in north London.
       </p>
     </section>
 
@@ -54,24 +54,17 @@ const instruments = [
     <!-- How lessons work -->
     <section class="section">
       <p class="section-label">How lessons work</p>
-      <div class="grid-3" style="gap:16px;align-items:start;">
+      <div class="grid-2" style="gap:16px;align-items:start;">
         <div class="card" style="padding:0.75rem 1rem;text-align:center;">
           <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">One to one</p>
           <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
-            Every lesson is one student, one hour, with my full attention.
-          </p>
-        </div>
-        <div class="card" style="padding:0.75rem 1rem;text-align:center;">
-          <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">In person or online</p>
-          <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
-            In person in north London, or over video for students further away.
+            Every lesson is one student, one hour, in person in north London, with my full attention.
           </p>
         </div>
         <div class="card" style="padding:0.75rem 1rem;text-align:center;">
           <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">Children welcome</p>
           <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
-            <!-- TODO: pending content from Ostad — exact qualification name and wording -->
-            I hold a formal qualification in teaching music to children. Lessons are paced for young learners.
+            I taught with <a href="https://www.orff.org.uk/home" target="_blank" rel="noopener noreferrer" style="color:var(--text-info);">Orff UK</a> in 2009 and have taught in three Persian schools in London. Lessons are paced for young learners.
           </p>
         </div>
       </div>
@@ -83,12 +76,9 @@ const instruments = [
       <table class="spec-table" style="margin-bottom:0.75rem;">
         <tbody>
           {[
-            { label: 'Single lesson · 1 hour', price: '£XX' },
-            { label: 'Block of 4 lessons',      price: '£XX' },
-            { label: 'Children (under 16)',      price: '£XX' },
-            { label: 'Online lessons',           price: '£XX' },
+            { label: 'Single lesson · 1 hour', price: '£40' },
+            { label: 'Block of 4 lessons',     price: '£120' },
           ].map(({ label, price }) => (
-            /* TODO: pending content from Ostad — real fee prices */
             <tr style="border-bottom:0.5px solid var(--border-tertiary);">
               <td style="padding:10px 0;color:var(--text-primary);">{label}</td>
               <td style="padding:10px 0;text-align:right;color:var(--text-secondary);">{price}</td>
@@ -96,6 +86,9 @@ const instruments = [
           ))}
         </tbody>
       </table>
+      <p style="font-size:12px;color:var(--text-tertiary);margin-bottom:0.35rem;">
+        A block runs over four consecutive weeks. A missed lesson cannot be rescheduled.
+      </p>
       <p style="font-size:12px;color:var(--text-tertiary);">
         Payment by PayPal, bank transfer or cash on the day. See the <a href="/contact" style="color:var(--text-info);">contact page</a> to pay online.
       </p>
