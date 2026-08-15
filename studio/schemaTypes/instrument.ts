@@ -11,7 +11,9 @@ export default defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
-      description: 'e.g. "Mulberry tar with walnut neck"',
+      description:
+        'Short and label-like, e.g. "Brown Tar" or "Mulberry Tar". Capitals are ' +
+        'right here — it is a title. Keep the detail for the description and specs.',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -62,14 +64,19 @@ export default defineType({
       name: 'shortDescription',
       title: 'Short description',
       type: 'string',
-      description: 'One line shown on the card, e.g. "Mulberry body · walnut neck".',
+      description:
+        'One line shown on the card, e.g. "Mulberry body · walnut neck". ' +
+        'Instrument names stay lowercase here — "a mulberry tar", not "a mulberry Tar".',
     }),
     defineField({
       name: 'description',
       title: 'Full description',
       type: 'text',
       rows: 4,
-      description: 'A short paragraph: where it came from, what was done to it, who it would suit.',
+      description:
+        'A short paragraph: where it came from, what was done to it, who it would suit. ' +
+        'This is prose, so instrument names stay lowercase — "this tar came from Iran", ' +
+        'not "this Tar came from Iran".',
     }),
     defineField({
       name: 'photos',

@@ -26,7 +26,9 @@ export default defineType({
       title: 'Description (optional)',
       type: 'text',
       rows: 3,
-      description: 'A short note on what the job involved.',
+      description:
+        'A short note on what the job involved. This is prose, so instrument names ' +
+        'stay lowercase — "the tar had a new skin fitted", not "the Tar".',
     }),
     defineField({
       name: 'beforePhotos',
