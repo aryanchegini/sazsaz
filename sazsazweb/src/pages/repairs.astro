@@ -5,12 +5,46 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { getRepairs } from '../lib/queries';
 import { urlFor } from '../lib/sanity';
 
-// TODO: pending content from Ostad — real list of services and descriptions
-const repairServices = [
-  { title: 'Skin replacement',   desc: 'Tar, kamancheh, tonbak. New skin fitted and tuned to the body.' },
-  { title: 'Peg & tuning work',  desc: 'Slipping pegs reshaped or replaced, pegbox repaired, strings re-set.' },
-  { title: 'Cracks & body work', desc: 'Body cracks closed, finish restored, bridges re-cut and re-positioned.' },
-  { title: 'Full restoration',   desc: 'Older instruments brought back to playing condition. Full strip, repair, setup.' },
+const processSteps = [
+  { step: '1', title: 'Get in touch',        desc: 'Send a few clear photographs, including any damaged areas. Photos help me understand the nature of the repair, but they are not enough for a final quotation.' },
+  { step: '2', title: 'Inspection',          desc: 'Every instrument is seen in person before any work begins, so I can assess the full extent of the damage, find any hidden issues, and choose the right method.' },
+  { step: '3', title: 'Quotation',           desc: 'You then get a fixed price, an estimated completion date, and a clear explanation of the proposed repair. Nothing begins until you approve it.' },
+  { step: '4', title: 'Professional repair', desc: 'Repairs use appropriate materials and traditional lutherie techniques wherever possible, with care and respect for the instrument.' },
+  { step: '5', title: 'Final setup',         desc: 'Before collection the instrument is checked, adjusted and tested, so it is comfortable to play and performing at its best.' },
+];
+
+// Starting prices only — a fixed quotation always follows inspection.
+const baglamaPrices = [
+  { label: 'String replacement (labour only, strings charged separately)', price: '£40' },
+  { label: 'Tuning peg adjustment and fitting', price: '£30' },
+  { label: 'Bridge replacement',                price: '£50' },
+  { label: 'Bridge setup',                      price: '£30' },
+  { label: 'Nut replacement',                   price: '£60' },
+  { label: 'Individual tuning peg replacement', price: '£15 each' },
+  { label: 'Crack repair',                      price: '£60' },
+  { label: 'Bowl patch repair',                 price: '£120' },
+  { label: 'Bowl rib replacement',              price: '£200 per rib' },
+];
+
+const persianPrices = [
+  {
+    instrument: 'Tar',
+    service: 'Natural skin replacement',
+    price: '£80',
+    note: 'Only premium natural skins are used, selected in person in Iran by an experienced tar and setar maker and carried to the UK. Shipping directly from Iran is difficult at the moment, so sourcing suitable skins takes considerable effort and cost — the result is a skin with excellent tone, response and durability.',
+  },
+  {
+    instrument: 'Santur',
+    service: 'Complete string replacement',
+    price: '£100',
+    note: 'Includes complete restringing and basic tuning.',
+  },
+  {
+    instrument: 'Tonbak',
+    service: 'Natural skin replacement',
+    price: '£80',
+    note: 'Only carefully selected, high-quality natural skins are used, to preserve the instrument’s authentic sound and playing characteristics.',
+  },
 ];
 
 const pastWork = await getRepairs();
@@ -24,7 +58,7 @@ const pastWork = await getRepairs();
     <section class="hero">
       <h1>Repairs &amp; restoration</h1>
       <p class="hero-sub">
-        Persian instruments restored properly. Skins, pegs, faces, bridges, cracks, full restorations. Bring it in for a look.
+        Persian instruments and bağlama restored properly. Skins, pegs, faces, bridges, cracks, full restorations. Bring it in for a look.
       </p>
     </section>
 
@@ -33,7 +67,6 @@ const pastWork = await getRepairs();
       <p class="section-label">Past work</p>
       <h2 class="serif" style="font-size:22px;font-weight:500;color:var(--accent);margin-bottom:0.5rem;">A few recent restorations</h2>
       <p style="font-size:14px;color:var(--text-secondary);margin-bottom:1rem;">Click any job to see the before and after.</p>
-      <!-- TODO: pending content from Ostad — real before/after photos -->
       <div style="display:flex;flex-direction:column;gap:8px;">
         {pastWork.map(({ title, year, beforeImage, afterImage }, i) => (
           <details class="repair-entry card-bordered" open={i < 1}>
@@ -67,36 +100,97 @@ const pastWork = await getRepairs();
       </div>
     </section>
 
-    <!-- What gets repaired -->
+    <!-- How a repair works -->
     <section class="section">
-      <p class="section-label">What gets repaired</p>
-      <!-- TODO: pending content from Ostad — real list of services and descriptions -->
-      <div class="grid-2" style="gap:12px;">
-        {repairServices.map(({ title, desc }) => (
-          <div class="card" style="padding:1rem;">
-            <p style="font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">{title}</p>
-            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">{desc}</p>
-          </div>
+      <p class="section-label">How a repair works</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.25rem;">
+        Every instrument is treated individually. No two repairs are the same, and each one deserves careful assessment before any work begins. My goal is not simply to repair your instrument, but to preserve its character, playability and sound to the highest standard of workmanship.
+      </p>
+      <ol class="repair-steps">
+        {processSteps.map(({ step, title, desc }) => (
+          <li>
+            <span class="repair-step-num">{step}</span>
+            <div>
+              <p style="font-size:14px;font-weight:500;color:var(--text-primary);margin-bottom:0.2rem;">{title}</p>
+              <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">{desc}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
 
-    <!-- How it works -->
+    <!-- Prices -->
     <section class="section">
-      <p class="section-label">How it works</p>
-      <div class="grid-3" style="gap:12px;">
-        {[
-          { step: '1', title: 'Bring it in',        desc: 'Get in touch first, then bring the instrument to me in north London.' },
-          { step: '2', title: 'Quote & timeline',   desc: "I'll look it over and tell you what's needed, the cost, and how long." },
-          { step: '3', title: 'Collect when ready', desc: "I'll let you know when it's done. Payment on collection or via PayPal." },
-        ].map(({ step, title, desc }) => (
-          <div>
-            <p style="font-size:11px;color:var(--text-tertiary);margin-bottom:0.25rem;">{step}</p>
-            <p style="font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:0.35rem;">{title}</p>
-            <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">{desc}</p>
+      <p class="section-label">Prices</p>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:0.75rem;">
+        The prices below are starting prices, meant as a guide. A fixed quotation always follows an inspection.
+      </p>
+      <p class="card-bordered" style="padding:0.6rem 0.9rem;font-size:13px;color:var(--text-primary);margin-bottom:1rem;">
+        Workshop minimum charge · <strong>£60</strong>
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <details class="repair-entry card-bordered">
+          <summary style="padding:0.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;user-select:none;">
+            <span style="font-size:13px;color:var(--text-primary);font-weight:500;">Bağlama repairs</span>
+            <span style="display:flex;align-items:center;gap:0.5rem;">
+              <span style="font-size:11px;color:var(--text-tertiary);">from £30</span>
+              <span class="repair-chevron" style="font-size:16px;color:var(--text-tertiary);">&#x25BE;</span>
+            </span>
+          </summary>
+          <div style="padding:0 1rem 0.75rem;">
+            <table class="spec-table">
+              <tbody>
+                {baglamaPrices.map(({ label, price }) => (
+                  <tr style="border-bottom:0.5px solid var(--border-tertiary);">
+                    <td style="padding:9px 0;line-height:1.5;">{label}</td>
+                    <td style="padding:9px 0 9px 1rem;white-space:nowrap;">{price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        ))}
+        </details>
+
+        <details class="repair-entry card-bordered">
+          <summary style="padding:0.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;list-style:none;user-select:none;">
+            <span style="font-size:13px;color:var(--text-primary);font-weight:500;">Persian instrument repairs</span>
+            <span style="display:flex;align-items:center;gap:0.5rem;">
+              <span style="font-size:11px;color:var(--text-tertiary);">from £80</span>
+              <span class="repair-chevron" style="font-size:16px;color:var(--text-tertiary);">&#x25BE;</span>
+            </span>
+          </summary>
+          <div style="padding:0 1rem 0.75rem;display:flex;flex-direction:column;gap:0.9rem;">
+            {persianPrices.map(({ instrument, service, price, note }) => (
+              <div style="border-top:0.5px solid var(--border-tertiary);padding-top:0.75rem;">
+                <p style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:0.3rem;">
+                  <span style="font-size:13px;color:var(--text-primary);font-weight:500;">{instrument} · {service}</span>
+                  <span style="font-size:13px;color:var(--text-secondary);white-space:nowrap;">from {price}</span>
+                </p>
+                <p style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">{note}</p>
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
+
+      <ul style="list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:0.4rem;">
+        {[
+          'A fixed quotation is provided after inspection.',
+          'No additional work is carried out without your approval.',
+          'Completion times vary with the complexity of the repair.',
+          'Every instrument receives the same care and attention, whatever its value.',
+        ].map((point) => (
+          <li style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">· {point}</li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Signature line -->
+    <section class="section" style="text-align:center;">
+      <p class="serif" style="font-size:19px;color:var(--accent);line-height:1.6;max-width:34ch;margin:0 auto;">
+        “Every instrument has a story. Our job is to preserve it for many years to come.”
+      </p>
     </section>
 
     <!-- Contact CTA -->
@@ -127,6 +221,25 @@ const pastWork = await getRepairs();
   .repair-entry[open] .repair-chevron { transform: rotate(180deg); }
   .repair-chevron { transition: transform 0.2s ease; display: inline-block; }
   dialog::backdrop { background: rgba(0,0,0,0.85); }
+
+  .repair-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .repair-steps li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    gap: 0.7rem;
+    align-items: start;
+  }
+  .repair-step-num {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--accent);
+    line-height: 1.4;
+  }
 </style>
 
 <script>
