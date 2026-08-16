@@ -172,13 +172,13 @@ const productJsonLd = {
               </p>
             </>
           )}
+
+          <!-- Setup note sits beside the enquire button, where a buyer is deciding -->
+          {family === 'saz' && <BaglamaSetup />}
         </div>
 
       </div>
     </section>
-
-    <!-- Bağlama professional-setup copy — saz only -->
-    {family === 'saz' && <BaglamaSetup variant="full" />}
 
     <!-- Related instruments -->
     {related.length > 0 && (

@@ -1,25 +1,16 @@
 ---
-// Bağlama (saz) professional-setup copy. Reads from the single source in
-// src/data/baglama-setup.ts. `short` = catalogue trust block, `full` = saz product pages.
+// Bağlama (saz) professional-setup copy, shown beside the enquire button on saz
+// product pages — where a buyer is actually deciding. Reads from the single source
+// in src/data/baglama-setup.ts. That file also carries Ostad's longer `full`
+// version, parked for a future workshop/about page.
 import { baglamaSetup } from '../data/baglama-setup';
 
-interface Props {
-  variant?: 'short' | 'full';
-}
-const { variant = 'short' } = Astro.props;
 const copy = baglamaSetup.en;
 ---
 
-{variant === 'short' ? (
-  <div class="card" style="padding:1rem 1.25rem;">
-    <p class="section-label" style="margin-bottom:0.5rem;">Professionally set up before sale</p>
-    <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;">{copy.short}</p>
-  </div>
-) : (
-  <section class="section">
-    <p class="section-label">Professionally prepared</p>
-    {copy.full.map((para) => (
-      <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">{para}</p>
-    ))}
-  </section>
-)}
+<div style="margin-top:1.25rem;padding-top:1rem;border-top:0.5px solid var(--border-tertiary);">
+  <p class="section-label" style="margin-bottom:0.5rem;">Professionally set up before sale</p>
+  {copy.short.map((para, i) => (
+    <p style={`font-size:13px;color:var(--text-secondary);line-height:1.7;${i < copy.short.length - 1 ? 'margin-bottom:0.6rem;' : ''}`}>{para}</p>
+  ))}
+</div>
