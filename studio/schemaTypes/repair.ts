@@ -28,7 +28,7 @@ export default defineType({
       rows: 3,
       description:
         'A short note on what the job involved. This is prose, so instrument names ' +
-        'stay lowercase — "the tar had a new skin fitted", not "the Tar".',
+        'stay lowercase: "the tar had a new skin fitted", not "the Tar".',
     }),
     defineField({
       name: 'beforePhotos',
@@ -54,14 +54,14 @@ export default defineType({
     // Hidden once empty, so new jobs never see them.
     defineField({
       name: 'beforeImage',
-      title: 'Before photo (legacy — move it into "Before photos")',
+      title: 'Before photo (legacy: move it into "Before photos")',
       type: 'image',
       options: { hotspot: true },
       hidden: ({ value }) => !value,
     }),
     defineField({
       name: 'afterImage',
-      title: 'After photo (legacy — move it into "After photos")',
+      title: 'After photo (legacy: move it into "After photos")',
       type: 'image',
       options: { hotspot: true },
       hidden: ({ value }) => !value,

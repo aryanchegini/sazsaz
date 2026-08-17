@@ -15,7 +15,7 @@ export default defineType({
       type: 'text',
       rows: 4,
       description:
-        'The review exactly as it was written — do not reword it. If one is too ' +
+        'The review exactly as it was written. Do not reword it. If one is too ' +
         'long, cut from it and mark the cut with an ellipsis, but never change ' +
         'the words that remain. Do not add quotation marks; the page adds those.',
       validation: (rule) => rule.required().max(500),
@@ -24,7 +24,7 @@ export default defineType({
       name: 'name',
       title: 'Name',
       type: 'string',
-      description: 'First name, or first name and surname initial — e.g. "Sara" or "Sara M."',
+      description: 'First name, or first name and surname initial, e.g. "Sara" or "Sara M."',
       validation: (rule) => rule.required(),
     }),
     defineField({

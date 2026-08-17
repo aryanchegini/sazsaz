@@ -1,16 +1,13 @@
 ---
 // Bağlama (saz) professional-setup copy, shown beside the enquire button on saz
-// product pages — where a buyer is actually deciding. Reads from the single source
-// in src/data/baglama-setup.ts. That file also carries Ostad's longer `full`
-// version, parked for a future workshop/about page.
-import { baglamaSetup } from '../data/baglama-setup';
-
-const copy = baglamaSetup.en;
+// product pages — where a buyer is actually deciding. Single source of the text
+// is src/data/baglama-setup.ts.
+import { baglamaSetup as paragraphs } from '../data/baglama-setup';
 ---
 
 <div style="margin-top:1.25rem;padding-top:1rem;border-top:0.5px solid var(--border-tertiary);">
   <p class="section-label" style="margin-bottom:0.5rem;">Professionally set up before sale</p>
-  {copy.short.map((para, i) => (
-    <p style={`font-size:13px;color:var(--text-secondary);line-height:1.7;${i < copy.short.length - 1 ? 'margin-bottom:0.6rem;' : ''}`}>{para}</p>
+  {paragraphs.map((para, i) => (
+    <p style={`font-size:13px;color:var(--text-secondary);line-height:1.7;${i < paragraphs.length - 1 ? 'margin-bottom:0.6rem;' : ''}`}>{para}</p>
   ))}
 </div>

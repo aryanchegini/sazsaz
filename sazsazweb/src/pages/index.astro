@@ -30,7 +30,7 @@ const testimonials = await getTestimonials();
       </div>
     </section>
 
-    <!-- Featured instruments — leads, so the hero's "Browse instruments" button
+    <!-- Featured instruments, leads, so the hero's "Browse instruments" button
          has somewhere to land and the page opens with photographs -->
     <section class="section">
       <p class="section-label">Featured instruments</p>
@@ -42,13 +42,13 @@ const testimonials = await getTestimonials();
       <a href="/shop" style="font-size:13px;color:var(--text-info);text-decoration:none;">See all instruments</a>
     </section>
 
-    <!-- Lessons — one section per part of the business, in nav order, so
+    <!-- Lessons, one section per part of the business, in nav order, so
          nothing appears twice. Leads with the fee because that's the first
          thing anyone wants to know. -->
     <section class="section">
       <p class="section-label">Lessons</p>
       <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1rem;">
-        One to one, an hour at a time, in person in north London — adults and children, complete beginners and returning players.
+        One to one, an hour at a time, in person in north London, for adults and children, complete beginners and returning players.
       </p>
       <table class="spec-table" style="margin-bottom:1rem;">
         <tbody>
@@ -71,7 +71,7 @@ const testimonials = await getTestimonials();
       <a href="/lessons" style="display:inline-block;margin-top:1rem;font-size:13px;color:var(--text-info);text-decoration:none;">See lessons</a>
     </section>
 
-    <!-- How a repair works — the five steps in brief; the full version is on
+    <!-- How a repair works, the five steps in brief; the full version is on
          /repairs. Sits after the Lessons & Repairs cards so the visitor already
          knows repairs are offered before meeting the procedure. -->
     <section class="section">
@@ -90,7 +90,7 @@ const testimonials = await getTestimonials();
       <a href="/repairs" style="display:inline-block;margin-top:1rem;font-size:13px;color:var(--text-info);text-decoration:none;">See repairs and prices</a>
     </section>
 
-    <!-- Testimonials — hidden entirely until there's at least one in Sanity -->
+    <!-- Testimonials, hidden entirely until there's at least one in Sanity -->
     {testimonials.length > 0 && (
       <section class="section">
         <p class="section-label">In their words</p>
