@@ -5,7 +5,9 @@
 // Was duplicated in three pages; kept in one place now so behaviour can't drift.
 ---
 
-<dialog id="lightbox" aria-label="Image viewer">
+<!-- tabindex lets the dialog itself take the focus that showModal() would
+     otherwise hand to the close button, which left it ringed on open. -->
+<dialog id="lightbox" aria-label="Image viewer" tabindex="-1">
   <button id="lightbox-close" aria-label="Close">&#x2715;</button>
   <img id="lightbox-img" src="" alt="" />
 </dialog>
@@ -48,10 +50,11 @@
     cursor: pointer;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
   }
-  /* showModal() puts focus on the first control, which left the close button
-     ringed every time the viewer opened. Keep the ring for keyboard users only. */
+  /* Focus starts on the dialog, so the button is only ringed once someone
+     actually tabs to it. */
   #lightbox-close:focus { outline: none; }
   #lightbox-close:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  #lightbox:focus { outline: none; }
 </style>
 
 <script>
@@ -66,6 +69,8 @@
         lightboxImg.src = src;
         lightboxImg.alt = el.getAttribute('alt') ?? '';
         lightbox.showModal();
+        // Take focus off the close button so it doesn't open wearing a ring.
+        lightbox.focus();
       });
     });
 

@@ -40,10 +40,16 @@ function isActive(href: string) {
 </div>
 
 <header class={isCompact ? 'site-header-compact' : 'site-header'}>
-  <!-- The margin ornaments have nowhere to go on a narrow screen, so below the
-       desktop breakpoint they reappear here, small, either side of the logo. -->
-  <img class="header-ornament header-ornament-left" src="/ornament-left.webp" alt="" aria-hidden="true" />
-  <img class="header-ornament header-ornament-right" src="/ornament-right.webp" alt="" aria-hidden="true" />
+  {/* The margin ornaments have nowhere to go on a narrow screen, so on phones a
+      small pair appears either side of the logo instead. Homepage only, which is
+      the only page using the full header — on the inner pages they would repeat
+      on every screen and stop feeling like a welcome. */}
+  {!isCompact && (
+    <>
+      <img class="header-ornament header-ornament-left" src="/ornament-left.webp" alt="" aria-hidden="true" />
+      <img class="header-ornament header-ornament-right" src="/ornament-right.webp" alt="" aria-hidden="true" />
+    </>
+  )}
   {isCompact ? (
     <a href="/" aria-label="Back to home" style="text-decoration:none;color:inherit;display:inline-block;">
       <Logo compact={isCompact} />

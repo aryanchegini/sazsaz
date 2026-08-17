@@ -40,7 +40,7 @@
   --font-farsi: "Amiri", "Noto Naskh Arabic", Tahoma, serif;
   --site-width: 860px;
   /* Every expand/collapse arrow on the site sizes off this. */
-  --chevron-size: 15px;
+  --chevron-size: 16px;
 }
 
 /* === Base reset === */
