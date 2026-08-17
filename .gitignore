@@ -12,8 +12,9 @@ dist/
 .env.production
 .env.*.local
 
-# large local design source (not needed to build the site)
-assets/
+# large local design source (not needed to build the site) — top level only,
+# so it doesn't swallow sazsazweb/src/assets, which the build imports from
+/assets/
 
 # internal working material — kept locally, not part of the app
 instructions/

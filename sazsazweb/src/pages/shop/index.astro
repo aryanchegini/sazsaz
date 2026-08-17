@@ -1,0 +1,228 @@
+---
+import Page from '../../layouts/Page.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import InstrumentCard from '../../components/InstrumentCard.astro';
+import { getAllAvailable, getAllPast } from '../../lib/queries';
+import { urlFor } from '../../lib/sanity';
+import { getImage } from 'astro:assets';
+
+const availableInstruments = await getAllAvailable();
+const pastInstruments      = await getAllPast();
+
+// Ordered the way Ostad lists them. Each tile filters the grid below.
+// `crop` shifts the square crop up or down, because these are full-length
+// photographs and the interesting part — the bowl, the body — sits low.
+const families = [
+  { label: 'Tar',       fa: 'تار',    value: 'tar',       crop: '50% 74%' },
+  { label: 'Setar',     fa: 'سه‌تار',  value: 'setar',     crop: '50% 60%' },
+  { label: 'Bağlama',   fa: 'ساز',    value: 'saz',       crop: '50% 76%' },
+  { label: 'Daf',       fa: 'دف',     value: 'daf',       crop: '50% 50%' },
+  { label: 'Tonbak',    fa: 'تنبک',   value: 'tonbak',    crop: '50% 50%' },
+  { label: 'Santur',    fa: 'سنتور',  value: 'santur',    crop: '50% 50%' },
+  { label: 'Kamancheh', fa: 'کمانچه', value: 'kamancheh', crop: '50% 80%' },
+];
+
+// Curated category photographs live in src/assets/categories as
+// "category-<family>.jpg" — drop a new one in and it is picked up and optimised
+// automatically, no code change. `saz` is filed under its English name.
+const curated = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/categories/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const curatedFor = (family: string) => {
+  const key = family === 'saz' ? 'baglama' : family;
+  const hit = Object.entries(curated).find(([path]) => path.endsWith(`category-${key}.jpg`));
+  return hit?.[1].default;
+};
+
+// Picture for a tile, best first: a curated photo, then the first listing in
+// that family (available before sold), then no picture at all — in which case
+// the tile shows the instrument's name in Farsi rather than a broken image.
+const photoPool = [...availableInstruments, ...pastInstruments];
+const tiles = await Promise.all(
+  families.map(async (f) => {
+    const own = curatedFor(f.value);
+    const listing = photoPool.find((i) => i.family === f.value && i.photos?.[0]);
+    // Resized but not cropped — the square crop happens in CSS, so the `crop`
+    // offset above can choose which part of the instrument survives it.
+    const photo = own
+      ? (await getImage({ src: own, width: 400, format: 'webp' })).src
+      : listing
+        ? urlFor(listing.photos![0]).width(320).height(320).fit('crop').url()
+        : null;
+    return {
+      ...f,
+      photo,
+      count: availableInstruments.filter((i) => i.family === f.value).length,
+    };
+  }),
+);
+---
+
+<Page title="Shop" description="Persian instruments for sale: tar, setar, bağlama, daf, tonbak and santur. Sourced, restored and set up by Alireza Keshavarz in north London.">
+  <div class="site-wrap">
+    <SiteHeader variant="compact" />
+
+    <!-- Hero — title over the wall of instruments, sitting in the top half.
+         `min-height` sets how tall the photo is; the percentage in
+         `background-position` slides the crop up and down (0% = top of the
+         photo, 100% = bottom). -->
+    <section
+      class="photo-hero photo-hero-top"
+      style="background-image:url('/room2.jpg');min-height:550px;background-position:center 75%;"
+      role="img"
+      aria-label="A wall of instruments: frame drums, setars, tars and bağlamas on stands"
+    >
+      <div class="photo-hero-overlay">
+        <h1 class="serif photo-hero-title">Shop</h1>
+        <p class="photo-hero-sub" style="margin-bottom:0;">
+          A small, rotating selection of Persian instruments and bağlamas — some bought new, others sourced and restored. Every one is set up in my workshop before it's listed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Category tiles -->
+    <section class="section" style="padding-top:1rem;padding-bottom:1rem;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:0.6rem;">
+        <p class="section-label" style="margin-bottom:0;">Browse by instrument</p>
+        <button class="shop-showall" data-filter="all" type="button">Show all</button>
+      </div>
+      <div class="shop-tiles" role="group" aria-label="Filter instruments by family">
+        {tiles.map(({ label, fa, value, photo, crop, count }) => (
+          <button class="shop-tile" data-filter={value} type="button" aria-pressed="false">
+            <span class="shop-tile-img">
+              {photo
+                ? <img src={photo} alt="" loading="lazy" style={`object-position:${crop};`} />
+                : <span class="shop-tile-fa farsi">{fa}</span>}
+            </span>
+            <span class="shop-tile-label">{label}</span>
+            <span class="shop-tile-count">{count > 0 ? `${count} available` : 'ask'}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Available now -->
+    <section class="section">
+      <p class="section-label" id="available-label">Available now ({availableInstruments.length} {availableInstruments.length === 1 ? 'piece' : 'pieces'})</p>
+      <div class="grid-3" id="instrument-grid">
+        {availableInstruments.map((instrument) => (
+          <InstrumentCard instrument={instrument} />
+        ))}
+      </div>
+      <p id="no-results" style={`display:${availableInstruments.length === 0 ? 'block' : 'none'};font-size:13px;color:var(--text-tertiary);margin-top:1rem;`}>
+        No instruments being sold right now. Check back soon or <a href="/contact" style="color:var(--text-info);">get in touch</a>.
+      </p>
+    </section>
+
+    <!-- Past instruments -->
+    {pastInstruments.length > 0 && (
+      <section class="section">
+        <h2 class="serif" style="font-size:20px;font-weight:500;color:var(--accent);margin-bottom:0.25rem;">Past instruments</h2>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">A small archive of pieces that have already gone to new homes.</p>
+        <div class="grid-4">
+          {pastInstruments.map((instrument) => (
+            <InstrumentCard instrument={instrument} size="small" />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <SiteFooter />
+  </div>
+</Page>
+
+<style>
+  /* Tiles stay small whatever the width — a row of thumbnails, not a photo grid. */
+  .shop-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+    gap: 14px 10px;
+  }
+
+  .shop-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  }
+  .shop-tile-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 84px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 0.5px solid var(--border-tertiary);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .shop-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shop-tile-fa { font-size: 15px; color: var(--accent); }
+  .shop-tile:hover .shop-tile-img { transform: translateY(-2px); }
+  .shop-tile[aria-pressed='true'] .shop-tile-img { border: 1.5px solid var(--accent); }
+
+  .shop-tile-label { font-size: 12px; color: var(--text-primary); }
+  .shop-tile-count { font-size: 10px; color: var(--text-tertiary); }
+
+  .shop-showall {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-info);
+  }
+</style>
+
+<script>
+  const tiles     = document.querySelectorAll<HTMLButtonElement>('.shop-tile');
+  const showAll   = document.querySelector<HTMLButtonElement>('.shop-showall');
+  const cards     = document.querySelectorAll<HTMLElement>('.instrument-card');
+  const noResults = document.getElementById('no-results');
+  const availableLabel = document.getElementById('available-label');
+
+  function applyFilter(filter: string) {
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.family === filter;
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    // Heading always shows for the selected category, with a matching count —
+    // including "Available now (0 pieces)" when a category has none.
+    if (availableLabel) {
+      availableLabel.textContent = `Available now (${visible} ${visible === 1 ? 'piece' : 'pieces'})`;
+    }
+
+    if (noResults) {
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+      noResults.innerHTML = filter === 'all'
+        ? 'No instruments being sold right now. Check back soon or <a href="/contact" style="color:var(--text-info);">get in touch</a>.'
+        : `None listed right now. <a href="/contact" style="color:var(--text-info);">Get in touch</a> if you're looking for one — I can often source it.`;
+    }
+  }
+
+  function select(active: HTMLButtonElement | null, filter: string) {
+    tiles.forEach((t) => t.setAttribute('aria-pressed', String(t === active)));
+    applyFilter(filter);
+  }
+
+  tiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      // Clicking the selected tile again clears the filter.
+      const isActive = tile.getAttribute('aria-pressed') === 'true';
+      select(isActive ? null : tile, isActive ? 'all' : (tile.dataset.filter ?? 'all'));
+    });
+  });
+
+  showAll?.addEventListener('click', () => select(null, 'all'));
+</script>

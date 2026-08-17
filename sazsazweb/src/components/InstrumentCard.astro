@@ -8,26 +8,38 @@ interface Props {
 }
 
 const { instrument, size = 'normal' } = Astro.props;
-const { title, slug, family, shortDescription, soldYear, photos } = instrument;
+const { title, slug, family, status, shortDescription, soldYear, photos, publishedAt } = instrument;
 
 // First uploaded photo (if any) becomes the card image; otherwise the placeholder shows.
 const photo = photos?.[0] ? urlFor(photos[0]).width(500).height(625).fit('crop').url() : null;
+
+// "New" for a month after publishing. The site is statically built, so this is
+// evaluated at build time — a listing loses its badge on the next rebuild after
+// the month is up, not to the minute. Publishing anything triggers a rebuild.
+const NEW_FOR_DAYS = 30;
+const isNew =
+  status === 'available' &&
+  !!publishedAt &&
+  Date.now() - new Date(publishedAt).getTime() < NEW_FOR_DAYS * 24 * 60 * 60 * 1000;
 ---
 
 {size === 'normal' ? (
   <a
-    href={`/instruments/${slug}`}
+    href={`/shop/${slug}`}
     class="card-bordered instrument-card"
     data-family={family}
     style="text-decoration:none;color:inherit;display:block;"
   >
-    {photo ? (
-      <img src={photo} alt={title} style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;" />
-    ) : (
-      <div class="placeholder" style="aspect-ratio:4/5;border-radius:0;border:none;">
-        [ photo ]
-      </div>
-    )}
+    <div style="position:relative;">
+      {photo ? (
+        <img src={photo} alt={title} style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block;" />
+      ) : (
+        <div class="placeholder" style="aspect-ratio:4/5;border-radius:0;border:none;">
+          [ photo ]
+        </div>
+      )}
+      {isNew && <span class="card-badge">New</span>}
+    </div>
     <div style="padding:0.75rem;">
       <p class="serif" style="font-size:15px;color:var(--accent);">{title}</p>
       <p style="font-size:12px;color:var(--text-secondary);margin-top:2px;">{shortDescription}</p>
@@ -36,7 +48,7 @@ const photo = photos?.[0] ? urlFor(photos[0]).width(500).height(625).fit('crop')
   </a>
 ) : (
   <a
-    href={`/instruments/${slug}`}
+    href={`/shop/${slug}`}
     class="card-bordered"
     style="overflow:hidden;text-decoration:none;color:inherit;display:block;"
   >

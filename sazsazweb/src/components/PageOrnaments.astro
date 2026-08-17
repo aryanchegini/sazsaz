@@ -1,0 +1,57 @@
+---
+// Gol-o-morgh corner ornaments in the margins either side of the 860px column.
+// Purely decorative, so they're aria-hidden and can't be clicked through to.
+// Drawn as CSS backgrounds rather than <img> on purpose: inside a min-width
+// media query the browser never downloads them on phones, where they'd be
+// entirely off-screen anyway.
+---
+
+<div class="ornament ornament-left" aria-hidden="true"></div>
+<div class="ornament ornament-right" aria-hidden="true"></div>
+
+<style>
+  .ornament { display: none; }
+
+  @media (min-width: 900px) {
+    .ornament {
+      --orn-width: 260px;
+      /* Air held between the artwork and the column border. The ornament stops
+         travelling inward this far short of the border, and keeps the same gap
+         the whole time it's sliding out of view. Also absorbs the fact that
+         100vw counts the scrollbar but the layout doesn't. */
+      --orn-clearance: 36px;
+
+      display: block;
+      position: fixed;
+      top: 0;
+      width: var(--orn-width);
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 0;
+
+      /* Pinned to the window edge while there's room for it; once the margin
+         is narrower than the ornament this goes negative and the ornament
+         holds station against the column border instead, sliding off-screen
+         rather than ever overlapping the text. The handover happens on its
+         own at a viewport of 860 + 2*260 = 1380px. */
+      --orn-offset: min(
+        0px,
+        calc((100vw - var(--site-width)) / 2 - var(--orn-width) - var(--orn-clearance))
+      );
+    }
+
+    .ornament-left {
+      left: var(--orn-offset);
+      height: 440px;
+      background-image: url('/ornament-left.webp');
+    }
+
+    .ornament-right {
+      right: var(--orn-offset);
+      height: 281px;
+      background-image: url('/ornament-right.webp');
+    }
+  }
+</style>

@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { slug } = Astro.params;
 const instrument = await getInstrumentBySlug(slug);
 
-if (!instrument) return Astro.redirect('/instruments');
+if (!instrument) return Astro.redirect('/shop');
 
 const { title, family, shortDescription, description, specs, status, photos, soldYear } = instrument;
 const isSold = status === 'sold';
@@ -74,7 +74,7 @@ const productJsonLd = {
 
     <!-- Breadcrumb -->
     <div style="padding:0.75rem 1.5rem;font-size:12px;color:var(--text-secondary);border-bottom:0.5px solid var(--border-tertiary);">
-      <a href="/instruments" style="color:var(--text-secondary);text-decoration:none;">All instruments</a>
+      <a href="/shop" style="color:var(--text-secondary);text-decoration:none;">Shop</a>
       <span style="margin:0 6px;">/</span>
       <span>{familyLabel}</span>
     </div>

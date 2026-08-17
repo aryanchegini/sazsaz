@@ -10,11 +10,10 @@ const { variant = 'compact', activePage = '' } = Astro.props;
 const isCompact = variant === 'compact';
 
 const fullNavLinks = [
-  { href: '/about',       label: 'About' },
-  { href: '/instruments', label: 'Instruments' },
-  { href: '/lessons',     label: 'Lessons' },
-  { href: '/repairs',     label: 'Repairs' },
-  { href: '/contact',     label: 'Contact' },
+  { href: '/shop',    label: 'Shop' },
+  { href: '/lessons', label: 'Lessons' },
+  { href: '/repairs', label: 'Repairs' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 const compactNavLinks = [
@@ -31,6 +30,14 @@ function isActive(href: string) {
   return currentPath === href || currentPath.startsWith(href + '/');
 }
 ---
+
+<!-- Utility strip. Ostad's enquiries mostly arrive by WhatsApp, so it belongs on
+     every page rather than only on product pages. -->
+<div class="topbar">
+  <a href="https://wa.me/447490190018" target="_blank" rel="noopener noreferrer">WhatsApp · 07490 190018</a>
+  <span class="topbar-sep">·</span>
+  <span>North London, by appointment</span>
+</div>
 
 <header class={isCompact ? 'site-header-compact' : 'site-header'}>
   {isCompact ? (

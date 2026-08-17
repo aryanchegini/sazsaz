@@ -121,6 +121,24 @@ export async function getRepairs(): Promise<RepairJob[]> {
   }));
 }
 
+export interface Testimonial {
+  quote: string;
+  name: string;
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  // No mock fallback on purpose — an empty list hides the section entirely,
+  // which is what we want until Ostad has copied his Google reviews across.
+  if (!sanityConfigured) return [];
+  return sanityClient.fetch<Testimonial[]>(`
+    *[_type == "testimonial"]
+    | order(coalesce(order, 999) asc) {
+      quote,
+      name
+    }
+  `);
+}
+
 export async function getFeaturedInstruments(count = 3): Promise<Instrument[]> {
   if (!sanityConfigured) return mockAvailable.slice(0, count);
   const docs = await sanityClient.fetch<Record<string, unknown>[]>(`

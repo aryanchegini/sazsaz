@@ -1,0 +1,158 @@
+---
+// Floating "what's new" bubble in the bottom corner, currently carrying the
+// Bağlama for Adults course. Collapsed to a small pill by default and expanded
+// on click — a <details> element, so the open/close costs no JavaScript. The
+// dismiss button hides it for that page view only and is not remembered, so it
+// shows again on every visit.
+---
+
+<details class="announce" id="announce">
+  <summary class="announce-pill">
+    <span class="announce-dot" aria-hidden="true"></span>
+    <span><strong>New</strong> · Bağlama for Adults</span>
+    <span class="chevron" aria-hidden="true">&#x25B4;</span>
+  </summary>
+
+  <div class="announce-body">
+    <div class="announce-controls">
+      <button type="button" id="announce-min" aria-label="Minimise">&#x25BE;</button>
+      <button type="button" id="announce-close" aria-label="Dismiss">&#x2715;</button>
+    </div>
+    <p class="announce-eyebrow">New · for beginners</p>
+    <p class="serif announce-title">Bağlama for Adults</p>
+    <p class="announce-sub">Turkish folk music in simple steps</p>
+    <p class="announce-text">
+      A relaxed, step-by-step course for adults who want to play Turkish folk music on the bağlama (saz), with no experience needed. You'll be making music from the very first lesson, learning well-loved türküs at a comfortable pace.
+    </p>
+    <a href="/contact?instrument=Ba%C4%9Flama%20for%20Adults" class="btn-primary" style="font-size:12px;padding:7px 14px;">Enquire</a>
+  </div>
+</details>
+
+<style>
+  .announce {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 2rem));
+  }
+  .announce[hidden] { display: none; }
+
+  .announce-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--footer-bg);
+    color: var(--footer-text);
+    border-radius: 999px;
+    font-size: 12.5px;
+    cursor: pointer;
+    list-style: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+    margin-left: auto;
+    width: max-content;
+  }
+  .announce-pill:hover { opacity: 0.92; }
+  .announce-pill .chevron { color: var(--footer-text); }
+  .announce-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-info);
+    flex: none;
+  }
+
+  /* Open, the panel is the whole thing — the pill would only repeat the title
+     and put a second control next to the panel's own close button. */
+  .announce[open] .announce-pill {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .announce-body {
+    position: relative;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  }
+  /* Minimise back to the pill, or dismiss outright — side by side, so the two
+     outcomes are visibly different choices. */
+  .announce-controls {
+    position: absolute;
+    top: 5px;
+    right: 7px;
+    display: flex;
+    gap: 2px;
+  }
+  .announce-controls button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--chevron-size);
+    line-height: 1;
+    padding: 4px 5px;
+    border-radius: 4px;
+    color: var(--text-tertiary);
+  }
+  .announce-controls button:hover {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+  }
+  .announce-eyebrow {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+  .announce-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 0.1rem;
+  }
+  .announce-sub {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+  .announce-text {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 0.9rem;
+  }
+
+  /* Sits above the safe area on phones and never covers the whole screen. */
+  @media (max-width: 480px) {
+    .announce { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; max-width: none; }
+    .announce-pill { width: 100%; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announce-chevron { transition: none; }
+  }
+</style>
+
+<script>
+  // Two ways out: minimise back to the pill, or dismiss it for this page view.
+  // Neither is remembered, so it greets every visitor on every visit.
+  const el = document.getElementById('announce') as HTMLDetailsElement | null;
+
+  document.getElementById('announce-min')?.addEventListener('click', () => {
+    if (el) el.open = false;
+  });
+
+  document.getElementById('announce-close')?.addEventListener('click', () => {
+    if (el) el.hidden = true;
+  });
+</script>
