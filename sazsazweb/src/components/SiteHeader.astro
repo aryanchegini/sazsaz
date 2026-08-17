@@ -69,22 +69,23 @@ function isActive(href: string) {
       display: block;
       position: absolute;
       top: 0;
-      width: 92px;
-      height: 118px;
-      /* cover, not contain: the artwork is taller than this box, and contain
-         would letterbox it, leaving a gap between it and the page edge. */
-      object-fit: cover;
+      /* Sized by the header's height with width following the artwork's own
+         proportions. The two ornaments are different shapes, so any fixed box
+         would have to crop one of them. */
+      height: 82%;
+      width: auto;
+      max-width: 25%;
+      object-fit: contain;
       opacity: 0.75;
       pointer-events: none;
       user-select: none;
     }
-    /* Each anchored to its own outer edge so the foliage runs off the side. */
     .header-ornament-left  { left: 0;  object-position: top left; }
     .header-ornament-right { right: 0; object-position: top right; }
   }
 
   @media (max-width: 380px) {
-    .header-ornament { width: 74px; height: 96px; opacity: 0.7; }
+    .header-ornament { height: 74%; max-width: 22%; opacity: 0.7; }
   }
 
   @media (max-width: 640px) {
