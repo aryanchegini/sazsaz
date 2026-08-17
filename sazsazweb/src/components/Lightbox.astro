@@ -1,0 +1,78 @@
+---
+// Full-screen image viewer, shared by every page that shows photographs.
+// Any element with data-lightbox="<url>" opens it.
+//
+// Was duplicated in three pages; kept in one place now so behaviour can't drift.
+---
+
+<dialog id="lightbox" aria-label="Image viewer">
+  <button id="lightbox-close" aria-label="Close">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="" />
+</dialog>
+
+<style>
+  #lightbox {
+    border: none;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100vh;
+    /* Transparent enough to keep the page visible behind the photograph. */
+    background: rgba(12, 20, 16, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #lightbox[open] { display: flex; }
+  #lightbox::backdrop { background: rgba(12, 20, 16, 0.55); }
+
+  #lightbox-img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+    cursor: default;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  #lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+  /* showModal() puts focus on the first control, which left the close button
+     ringed every time the viewer opened. Keep the ring for keyboard users only. */
+  #lightbox-close:focus { outline: none; }
+  #lightbox-close:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+</style>
+
+<script>
+  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+
+  if (lightbox && lightboxImg) {
+    document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const src = el.dataset.lightbox ?? '';
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = el.getAttribute('alt') ?? '';
+        lightbox.showModal();
+      });
+    });
+
+    // Anywhere except the photograph itself closes it — the dialog fills the
+    // screen, so this covers the whole dimmed area as well as the close button.
+    lightbox.addEventListener('click', (e) => {
+      if (e.target !== lightboxImg) lightbox.close();
+    });
+  }
+</script>

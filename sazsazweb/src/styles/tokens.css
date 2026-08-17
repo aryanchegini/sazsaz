@@ -324,7 +324,10 @@ summary::-webkit-details-marker { display: none; }
 }
 
 /* === Tables === */
-table { width: 100%; font-size: 13px; }
+/* border-collapse matters: the row borders used for the fee and price tables
+   are drawn on <tr>, which several mobile browsers ignore unless the table
+   collapses its borders. Without it the lines vanish on phones. */
+table { width: 100%; font-size: 13px; border-collapse: collapse; }
 td { padding: 4px 0; }
 .spec-table td:first-child { color: var(--text-secondary); }
 .spec-table td:last-child { text-align: right; }

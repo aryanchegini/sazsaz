@@ -40,6 +40,10 @@ function isActive(href: string) {
 </div>
 
 <header class={isCompact ? 'site-header-compact' : 'site-header'}>
+  <!-- The margin ornaments have nowhere to go on a narrow screen, so below the
+       desktop breakpoint they reappear here, small, either side of the logo. -->
+  <img class="header-ornament header-ornament-left" src="/ornament-left.webp" alt="" aria-hidden="true" />
+  <img class="header-ornament header-ornament-right" src="/ornament-right.webp" alt="" aria-hidden="true" />
   {isCompact ? (
     <a href="/" aria-label="Back to home" style="text-decoration:none;color:inherit;display:inline-block;">
       <Logo compact={isCompact} />
@@ -54,8 +58,35 @@ function isActive(href: string) {
   </nav>
 </header>
 
-<!-- Mobile hamburger menu -->
 <style>
+  /* Phones only. On anything wider the full-size pair sits in the page margins
+     (PageOrnaments.astro), so these must never appear on desktop. */
+  .header-ornament { display: none; }
+
+  @media (max-width: 640px) {
+    header { position: relative; overflow: hidden; }
+    .header-ornament {
+      display: block;
+      position: absolute;
+      top: 0;
+      width: 92px;
+      height: 118px;
+      /* cover, not contain: the artwork is taller than this box, and contain
+         would letterbox it, leaving a gap between it and the page edge. */
+      object-fit: cover;
+      opacity: 0.75;
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Each anchored to its own outer edge so the foliage runs off the side. */
+    .header-ornament-left  { left: 0;  object-position: top left; }
+    .header-ornament-right { right: 0; object-position: top right; }
+  }
+
+  @media (max-width: 380px) {
+    .header-ornament { width: 74px; height: 96px; opacity: 0.7; }
+  }
+
   @media (max-width: 640px) {
     .nav {
       gap: 14px;

@@ -132,10 +132,19 @@
     margin-bottom: 0.9rem;
   }
 
-  /* Sits above the safe area on phones and never covers the whole screen. */
+  /* On a phone it spans the width between the two margins. `width: auto` is
+     essential: with left and right both pinned, max-content would size to the
+     longest line and overflow the screen instead. */
   @media (max-width: 480px) {
-    .announce { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; max-width: none; }
+    .announce {
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      width: auto;
+      max-width: none;
+    }
     .announce-pill { width: 100%; justify-content: center; }
+    .announce-body { padding: 0.9rem 1rem 1rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {

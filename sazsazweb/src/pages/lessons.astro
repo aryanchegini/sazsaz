@@ -3,6 +3,7 @@ import Page from '../layouts/Page.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import CourseAnnouncement from '../components/CourseAnnouncement.astro';
+import Lightbox from '../components/Lightbox.astro';
 
 import { instrumentsTaught as instruments, lessonFees } from '../data/lessons';
 ---
@@ -171,32 +172,8 @@ import { instrumentsTaught as instruments, lessonFees } from '../data/lessons';
 
   <CourseAnnouncement />
 
-  <!-- Lightbox for the room photos -->
-  <dialog id="lightbox" style="border:none;background:rgba(0,0,0,0.92);padding:0;max-width:100vw;max-height:100vh;width:100%;height:100%;">
-    <button id="lightbox-close" aria-label="Close" style="position:fixed;top:1rem;right:1rem;background:none;border:none;color:white;font-size:28px;cursor:pointer;line-height:1;">&#x2715;</button>
-    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
-      <img id="lightbox-img" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;" />
-    </div>
-  </dialog>
+
+  <Lightbox />
 </Page>
 
-<style>dialog::backdrop { background: rgba(0,0,0,0.85); }</style>
 
-<script>
-  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement;
-  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
-  const closeBtn    = document.getElementById('lightbox-close');
-
-  document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const src = el.dataset.lightbox ?? '';
-      if (!src) return;
-      lightboxImg.src = src;
-      lightboxImg.alt = el.getAttribute('alt') ?? '';
-      lightbox.showModal();
-    });
-  });
-
-  closeBtn?.addEventListener('click', () => lightbox.close());
-  lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
-</script>
