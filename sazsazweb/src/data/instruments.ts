@@ -1,4 +1,4 @@
-export type InstrumentFamily = 'tar' | 'setar' | 'santur' | 'tonbak' | 'daf' | 'saz' | 'kamancheh' | 'other';
+export type InstrumentFamily = 'tar' | 'setar' | 'tanbur' | 'santur' | 'tonbak' | 'daf' | 'saz' | 'kamancheh' | 'other';
 export type InstrumentStatus = 'available' | 'reserved' | 'sold';
 
 export interface Instrument {

@@ -16,6 +16,7 @@ const pastInstruments      = await getAllPast();
 const families = [
   { label: 'Tar',       fa: 'تار',    value: 'tar',       crop: '50% 74%' },
   { label: 'Setar',     fa: 'سه‌تار',  value: 'setar',     crop: '50% 60%' },
+  { label: 'Tanbur',    fa: 'تنبور',   value: 'tanbur',    crop: '50% 70%' },
   { label: 'Bağlama',   fa: 'ساز',    value: 'saz',       crop: '50% 76%' },
   { label: 'Daf',       fa: 'دف',     value: 'daf',       crop: '50% 50%' },
   { label: 'Tonbak',    fa: 'تنبک',   value: 'tonbak',    crop: '50% 50%' },
@@ -24,15 +25,16 @@ const families = [
 ];
 
 // Curated category photographs live in src/assets/categories as
-// "category-<family>.jpg" — drop a new one in and it is picked up and optimised
-// automatically, no code change. `saz` is filed under its English name.
+// "category-<family>.jpg" (or .jpeg/.png/.webp) — drop a new one in and it is picked up and optimised
+// automatically, no code change.
 const curated = import.meta.glob<{ default: ImageMetadata }>(
   '../../assets/categories/*.{jpg,jpeg,png,webp}',
   { eager: true },
 );
 const curatedFor = (family: string) => {
-  const key = family === 'saz' ? 'baglama' : family;
-  const hit = Object.entries(curated).find(([path]) => path.endsWith(`category-${key}.jpg`));
+  const hit = Object.entries(curated).find(([path]) =>
+    new RegExp(`/category-${family}\\.(jpg|jpeg|png|webp)$`).test(path),
+  );
   return hit?.[1].default;
 };
 
@@ -60,7 +62,7 @@ const tiles = await Promise.all(
 );
 ---
 
-<Page title="Shop" description="Persian instruments for sale: tar, setar, bağlama, daf, tonbak and santur. Sourced, restored and set up by Alireza Keshavarz in north London.">
+<Page title="Shop" description="Persian instruments for sale: tar, setar, tanbur, bağlama, daf, tonbak and santur. Sourced, restored and set up by Alireza Keshavarz in north London.">
   <div class="site-wrap">
     <SiteHeader variant="compact" />
 

@@ -32,6 +32,7 @@ export default defineType({
         list: [
           { title: 'Tar', value: 'tar' },
           { title: 'Setar', value: 'setar' },
+          { title: 'Tanbur', value: 'tanbur' },
           { title: 'Santur', value: 'santur' },
           { title: 'Tonbak', value: 'tonbak' },
           { title: 'Daf', value: 'daf' },
