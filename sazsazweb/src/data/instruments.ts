@@ -7,6 +7,7 @@ export interface Instrument {
   family: InstrumentFamily;
   status: InstrumentStatus;
   shortDescription: string;
+  price?: number;
   description: string;
   specs: {
     body?: string;

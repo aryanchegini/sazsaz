@@ -62,6 +62,14 @@ export default defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'price',
+      title: 'Price (£)',
+      type: 'number',
+      description:
+        'Whole pounds, e.g. 475. Leave empty to show "Enquire for price" instead of a figure.',
+      validation: (rule) => rule.min(0).integer(),
+    }),
+    defineField({
       name: 'shortDescription',
       title: 'Short description',
       type: 'string',

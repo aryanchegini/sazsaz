@@ -18,7 +18,9 @@ const instrument = await getInstrumentBySlug(slug);
 
 if (!instrument) return Astro.redirect('/shop');
 
-const { title, family, shortDescription, description, specs, status, photos, soldYear } = instrument;
+const { title, family, shortDescription, description, specs, status, photos, soldYear, price } = instrument;
+const hasPrice = price != null;
+const priceLabel = hasPrice ? `£${price.toLocaleString('en-GB')}` : 'Enquire for price';
 const isSold = status === 'sold';
 
 const capitalise = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
@@ -58,6 +60,7 @@ const productJsonLd = {
       ? 'https://schema.org/SoldOut'
       : 'https://schema.org/InStock',
     priceCurrency: 'GBP',
+    ...(hasPrice ? { price } : {}),
     url: canonicalURL.toString(),
     seller: { '@type': 'Organization', name: 'Saz Saz' },
   },
@@ -126,6 +129,11 @@ const productJsonLd = {
               ? `Sold${soldYear ? ` · ${soldYear}` : ''} · This piece has found a new home.`
               : availabilityLine}
           </p>
+          {!isSold && (
+            <p class="serif" style={`font-size:22px;color:var(--accent);margin:-0.5rem 0 1rem;${hasPrice ? '' : 'font-size:16px;color:var(--text-secondary);'}`}>
+              {priceLabel}
+            </p>
+          )}
 
           <p style="font-size:14px;color:var(--text-secondary);line-height:1.75;margin-bottom:1.25rem;">
             {description}
@@ -159,7 +167,7 @@ const productJsonLd = {
             <>
               <div style="display:flex;gap:10px;margin-bottom:0.75rem;flex-wrap:wrap;">
                 <a href={`/contact?instrument=${encodeURIComponent(title)}`} class="btn-primary" style="flex:1;text-align:center;min-width:160px;">
-                  Enquire about this {familyLabel.toLowerCase()}
+                  {hasPrice ? `Enquire about this ${familyLabel.toLowerCase()}` : 'Enquire for price'}
                 </a>
                 <a
                   href={`https://wa.me/447490190018?text=${whatsappText}`}
@@ -169,7 +177,9 @@ const productJsonLd = {
                 >WhatsApp</a>
               </div>
               <p style="font-size:12px;color:var(--text-tertiary);line-height:1.6;">
-                I'll reply within a day or two with the price and to arrange a visit. Collection from north London.
+                {hasPrice
+                  ? "I'll reply within a day or two to arrange a visit. Collection from north London."
+                  : "I'll reply within a day or two with the price and to arrange a visit. Collection from north London."}
               </p>
             </>
           )}

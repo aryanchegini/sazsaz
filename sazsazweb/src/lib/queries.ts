@@ -16,6 +16,7 @@ function fromSanity(doc: Record<string, unknown>): Instrument {
     family:           doc.family as Instrument['family'],
     status:           doc.status as Instrument['status'],
     shortDescription: (doc.shortDescription as string) ?? '',
+    price:            doc.price as number | undefined,
     description:      (doc.description as string) ?? '',
     specs:            (doc.specs as Instrument['specs']) ?? {},
     audioClip:        doc.audioClipUrl as string | undefined,
@@ -37,6 +38,7 @@ export async function getAllAvailable(): Promise<Instrument[]> {
       family,
       status,
       shortDescription,
+      price,
       photos,
       publishedAt
     }
@@ -54,6 +56,7 @@ export async function getAllPast(): Promise<Instrument[]> {
       family,
       status,
       shortDescription,
+      price,
       soldYear,
       photos
     }
@@ -80,6 +83,7 @@ export async function getInstrumentBySlug(slug: string): Promise<Instrument | nu
       family,
       status,
       shortDescription,
+      price,
       description,
       photos,
       "audioClipUrl": audioClip.asset->url,
@@ -149,6 +153,7 @@ export async function getFeaturedInstruments(count = 3): Promise<Instrument[]> {
       family,
       status,
       shortDescription,
+      price,
       photos,
       publishedAt
     }
