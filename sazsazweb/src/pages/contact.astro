@@ -116,7 +116,7 @@ import SiteFooter from '../components/SiteFooter.astro';
       />
       <a
         id="pp-link"
-        href="https://paypal.me/sazsaz98"
+        href="https://paypal.me/sazsaz89"
         target="_blank"
         rel="noopener noreferrer"
         style="display:block;box-sizing:border-box;width:100%;padding:12px;background:#FFC439;color:#142C8E;font-weight:700;font-size:14px;border-radius:var(--radius-md);text-align:center;text-decoration:none;"
@@ -158,7 +158,7 @@ import SiteFooter from '../components/SiteFooter.astro';
   const ppAmount = document.getElementById('pp-amount') as HTMLInputElement | null;
   const ppLink = document.getElementById('pp-link') as HTMLAnchorElement | null;
   if (ppAmount && ppLink) {
-    const base = 'https://paypal.me/sazsaz98';
+    const base = 'https://paypal.me/sazsaz89';
     ppAmount.addEventListener('input', () => {
       const amount = parseFloat(ppAmount.value.replace(/[^0-9.]/g, ''));
       ppLink.href = amount > 0 ? `${base}/${amount}GBP` : base;
