@@ -5,7 +5,7 @@
 // for a language switcher that is no longer planned. The site is English only.
 
 export const baglamaSetup: string[] = [
-  "Every bağlama I sell is personally inspected and set up in my workshop before it's listed: factory strings replaced with quality strings, frets positioned for accurate intonation, tuning pegs adjusted for smooth and reliable tuning, and the bridge checked and replaced where needed. It leaves fully tuned and tested.",
+  "Every bağlama I sell is made in Türkiye, then personally inspected and set up in my London workshop before it's listed: factory strings replaced with quality strings, frets positioned for accurate intonation, tuning pegs adjusted for smooth and reliable tuning, and the bridge checked and replaced where needed. It leaves fully tuned and tested.",
   'Many instruments are sold exactly as they leave the factory. With more than 20 years repairing and restoring string instruments, and violin-making training in Cambridge, I approach each one as a luthier rather than a seller, so that it feels comfortable, sounds its best, and inspires confidence from the very first note.',
 ];
 
@@ -13,8 +13,9 @@ export const baglamaSetup: string[] = [
 // page under the listings when the Bağlama category is selected (and only when
 // there is at least one bağlama listed). See shop/index.astro.
 export const baglamaCategory = {
-  heading: 'Professionally prepared bağlamas',
+  heading: 'Turkish bağlamas, made in Türkiye',
   intro: [
+    'Our bağlamas are made in Türkiye, reflecting the rich tradition of Turkish instrument making.',
     'A good instrument is more than the name on its label. What truly matters is how it has been prepared before it reaches the player.',
     'Every bağlama offered by Saz Saz is personally inspected and professionally set up in my workshop before it is made available for sale. With more than 20 years of experience repairing and restoring string instruments, together with formal violin-making training in Cambridge, I approach each instrument as a luthier rather than simply as a retailer.',
     'Factory strings are replaced with quality strings, the fret positions are checked for accurate intonation, the tuning pegs are adjusted for smooth and reliable tuning, and the bridge is inspected and replaced if necessary. The instrument is then fully tuned, played and tested to make sure it is comfortable to play and performing as it should.',

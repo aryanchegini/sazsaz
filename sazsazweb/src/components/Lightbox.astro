@@ -2,14 +2,22 @@
 // Full-screen image viewer, shared by every page that shows photographs.
 // Any element with data-lightbox="<url>" opens it.
 //
-// Was duplicated in three pages; kept in one place now so behaviour can't drift.
+// Elements that also share a data-lightbox-group="<name>" form a set: the
+// viewer then shows ← / → buttons (plus arrow keys and swipe) to step through
+// them in page order, wrapping at either end. Ungrouped images open alone.
+// data-lightbox-caption="<text>" shows a line of text under the photo.
 ---
 
 <!-- tabindex lets the dialog itself take the focus that showModal() would
      otherwise hand to the close button, which left it ringed on open. -->
 <dialog id="lightbox" aria-label="Image viewer" tabindex="-1">
-  <button id="lightbox-close" aria-label="Close">&#x2715;</button>
-  <img id="lightbox-img" src="" alt="" />
+  <button id="lightbox-close" class="lb-btn" aria-label="Close">&#x2715;</button>
+  <button id="lightbox-prev" class="lb-btn lb-nav" aria-label="Previous photo">&#x2190;</button>
+  <figure id="lightbox-figure">
+    <img id="lightbox-img" src="" alt="" />
+    <figcaption id="lightbox-caption"></figcaption>
+  </figure>
+  <button id="lightbox-next" class="lb-btn lb-nav" aria-label="Next photo">&#x2192;</button>
 </dialog>
 
 <style>
@@ -29,55 +37,142 @@
   #lightbox[open] { display: flex; }
   #lightbox::backdrop { background: rgba(12, 20, 16, 0.55); }
 
+  #lightbox-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   #lightbox-img {
     max-width: 90vw;
-    max-height: 90vh;
+    max-height: 84vh;
     object-fit: contain;
     border-radius: 4px;
     cursor: default;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
   }
 
-  #lightbox-close {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
+  #lightbox-caption {
+    color: white;
+    font-size: 13px;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    max-width: 90vw;
+  }
+  #lightbox-caption:empty { display: none; }
+
+  .lb-btn {
     background: none;
     border: none;
     color: white;
-    font-size: 28px;
     line-height: 1;
     cursor: pointer;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
   }
-  /* Focus starts on the dialog, so the button is only ringed once someone
-     actually tabs to it. */
-  #lightbox-close:focus { outline: none; }
-  #lightbox-close:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+  #lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    font-size: 28px;
+  }
+
+  .lb-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 26px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(12, 20, 16, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .lb-nav:hover { background: rgba(12, 20, 16, 0.7); }
+  .lb-nav[hidden] { display: none; }
+  #lightbox-prev { left: 1rem; }
+  #lightbox-next { right: 1rem; }
+  @media (max-width: 640px) {
+    .lb-nav { top: auto; bottom: 1rem; transform: none; }
+  }
+
+  /* Focus starts on the dialog, so buttons are only ringed once someone
+     actually tabs to them. */
+  .lb-btn:focus { outline: none; }
+  .lb-btn:focus-visible { outline: 2px solid white; outline-offset: 2px; }
   #lightbox:focus { outline: none; }
 </style>
 
 <script>
-  const lightbox    = document.getElementById('lightbox') as HTMLDialogElement | null;
-  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightbox = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const img      = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const caption  = document.getElementById('lightbox-caption');
+  const prevBtn  = document.getElementById('lightbox-prev') as HTMLButtonElement | null;
+  const nextBtn  = document.getElementById('lightbox-next') as HTMLButtonElement | null;
 
-  if (lightbox && lightboxImg) {
+  if (lightbox && img && caption && prevBtn && nextBtn) {
+    let set: HTMLElement[] = [];
+    let index = 0;
+
+    const show = (i: number) => {
+      index = (i + set.length) % set.length;
+      const el = set[index];
+      img.src = el.dataset.lightbox ?? '';
+      img.alt = el.getAttribute('alt') ?? '';
+      // Only an explicit caption is shown. The alt text is written for screen
+      // readers ("…, view 2") and reads oddly on screen.
+      const counter = set.length > 1 ? `${index + 1} / ${set.length}` : '';
+      caption.textContent = [el.dataset.lightboxCaption, counter].filter(Boolean).join(' · ');
+    };
+
+    const step = (delta: number) => { if (set.length > 1) show(index + delta); };
+
     document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((el) => {
       el.addEventListener('click', () => {
-        const src = el.dataset.lightbox ?? '';
-        if (!src) return;
-        lightboxImg.src = src;
-        lightboxImg.alt = el.getAttribute('alt') ?? '';
+        if (!el.dataset.lightbox) return;
+        const group = el.dataset.lightboxGroup;
+        set = group
+          ? Array.from(document.querySelectorAll<HTMLElement>('[data-lightbox]'))
+              .filter((o) => o.dataset.lightboxGroup === group && o.dataset.lightbox)
+          : [el];
+        const multi = set.length > 1;
+        prevBtn.hidden = !multi;
+        nextBtn.hidden = !multi;
+        show(set.indexOf(el));
         lightbox.showModal();
-        // Take focus off the close button so it doesn't open wearing a ring.
+        // Take focus off the buttons so they don't open wearing a ring.
         lightbox.focus();
       });
     });
 
-    // Anywhere except the photograph itself closes it — the dialog fills the
-    // screen, so this covers the whole dimmed area as well as the close button.
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+
+    lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+
+    // Swipe left/right on touch screens.
+    let touchX: number | null = null;
+    lightbox.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+
+    // Anywhere except the photograph, its caption and the arrows closes it —
+    // the dialog fills the screen, so this covers the whole dimmed area as
+    // well as the close button.
     lightbox.addEventListener('click', (e) => {
-      if (e.target !== lightboxImg) lightbox.close();
+      if (e.target !== img && e.target !== caption) lightbox.close();
     });
   }
 </script>

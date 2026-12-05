@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { instrument, size = 'normal' } = Astro.props;
-const { title, slug, family, status, shortDescription, price, soldYear, photos, publishedAt } = instrument;
+const { title, slug, family, status, shortDescription, price, quantity, soldYear, photos, publishedAt } = instrument;
 const priceLabel = price != null ? `£${price.toLocaleString('en-GB')}` : 'Enquire for price';
 
 // First uploaded photo (if any) becomes the card image; otherwise the placeholder shows.
@@ -44,7 +44,12 @@ const isNew =
     <div style="padding:0.75rem;">
       <p class="serif" style="font-size:15px;color:var(--accent);">{title}</p>
       <p style="font-size:12px;color:var(--text-secondary);margin-top:2px;">{shortDescription}</p>
-      <p style="font-size:12px;color:var(--text-info);margin-top:6px;">{priceLabel}</p>
+      <p style="font-size:12px;color:var(--text-info);margin-top:6px;">
+        {priceLabel}
+        {quantity != null && quantity > 1 && (
+          <span style="color:var(--text-tertiary);"> · {quantity} in stock</span>
+        )}
+      </p>
     </div>
   </a>
 ) : (

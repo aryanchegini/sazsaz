@@ -70,6 +70,17 @@ export default defineType({
       validation: (rule) => rule.min(0).integer(),
     }),
     defineField({
+      name: 'quantity',
+      title: 'Quantity in stock',
+      type: 'number',
+      initialValue: 1,
+      description:
+        'How many of this instrument you have. Leave at 1 for a one-off piece; ' +
+        'anything above 1 shows as e.g. "3 in stock" on the site. When the last ' +
+        'one goes, set Availability to "Sold".',
+      validation: (rule) => rule.min(1).integer(),
+    }),
+    defineField({
       name: 'shortDescription',
       title: 'Short description',
       type: 'string',
@@ -107,6 +118,15 @@ export default defineType({
       type: 'object',
       options: { collapsible: true, collapsed: false },
       fields: [
+        {
+          name: 'origin',
+          title: 'Made in',
+          type: 'string',
+          description:
+            'The country the instrument was made in, e.g. "Türkiye" or "Iran". ' +
+            'Shown next to the title and in the specifications. Always fill this in ' +
+            'for bağlamas, so buyers can see straight away they are made in Türkiye.',
+        },
         { name: 'body', title: 'Body', type: 'string' },
         { name: 'neck', title: 'Neck', type: 'string' },
         { name: 'face', title: 'Face', type: 'string' },

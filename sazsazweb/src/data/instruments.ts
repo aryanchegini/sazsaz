@@ -8,8 +8,12 @@ export interface Instrument {
   status: InstrumentStatus;
   shortDescription: string;
   price?: number;
+  /** Units in stock; absent or 1 means a one-off piece. */
+  quantity?: number;
   description: string;
   specs: {
+    /** Country of manufacture, e.g. "Türkiye". */
+    origin?: string;
     body?: string;
     neck?: string;
     face?: string;

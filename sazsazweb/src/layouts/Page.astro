@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = 'Persian music lessons, instruments and repairs in north London.',
+  description = 'Persian music lessons, Persian and Turkish instruments, and repairs in north London.',
   jsonLd,
   ogImage = '/og-image.jpg',
 } = Astro.props;
@@ -27,7 +27,7 @@ const businessJsonLd = {
   '@context': 'https://schema.org',
   '@type': ['MusicSchool', 'LocalBusiness'],
   name: 'Saz Saz',
-  description: 'Persian music lessons, instruments for sale, and instrument repairs in north London.',
+  description: 'Persian music lessons, Persian and Turkish instruments for sale, and instrument repairs in north London.',
   url: 'https://sazsaz.com',
   telephone: '+44 7490 190018',
   email: 'saz.saz89@yahoo.co.uk',
@@ -42,7 +42,7 @@ const businessJsonLd = {
     '@type': 'Person',
     name: 'Alireza Keshavarz',
   },
-  knowsAbout: ['Persian classical music', 'tar', 'setar', 'santur', 'tonbak', 'daf', 'saz', 'bağlama'],
+  knowsAbout: ['Persian classical music', 'tar', 'setar', 'santur', 'tonbak', 'daf', 'saz', 'bağlama', 'Turkish bağlama'],
 };
 
 const structuredData = jsonLd

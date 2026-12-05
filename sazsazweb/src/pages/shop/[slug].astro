@@ -18,7 +18,7 @@ const instrument = await getInstrumentBySlug(slug);
 
 if (!instrument) return Astro.redirect('/shop');
 
-const { title, family, shortDescription, description, specs, status, photos, soldYear, price } = instrument;
+const { title, family, shortDescription, description, specs, status, photos, soldYear, price, quantity } = instrument;
 const hasPrice = price != null;
 const priceLabel = hasPrice ? `£${price.toLocaleString('en-GB')}` : 'Enquire for price';
 const isSold = status === 'sold';
@@ -26,7 +26,14 @@ const isSold = status === 'sold';
 const capitalise = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 // Availability subtitle — just the status (Available / Reserved). No hardcoded
 // "restored by me"; the condition lives once, in the specs table below.
-const availabilityLine = capitalise(status);
+// Quantity only matters when there's more than one — a one-off piece just
+// reads "Available".
+const inStock = !isSold && quantity != null && quantity > 1 ? quantity : null;
+const availabilityLine = [
+  capitalise(status),
+  inStock && `${inStock} in stock`,
+  specs.origin && `Made in ${specs.origin}`,
+].filter(Boolean).join(' · ');
 
 const allAvailable = await getAllAvailable();
 const related = allAvailable
@@ -51,9 +58,10 @@ const productJsonLd = {
   '@type': 'Product',
   name: title,
   description: shortDescription || description,
-  category: `${familyLabel} (Persian instrument)`,
+  category: `${familyLabel}${family === 'saz' ? ' (Turkish instrument)' : ' (Persian instrument)'}`,
   ...(photoUrls[0] ? { image: new URL(photoUrls[0], Astro.site).toString() } : {}),
   brand: { '@type': 'Brand', name: 'Saz Saz' },
+  ...(specs.origin ? { countryOfOrigin: specs.origin } : {}),
   offers: {
     '@type': 'Offer',
     availability: isSold
@@ -69,7 +77,7 @@ const productJsonLd = {
 
 <Page
   title={title}
-  description={`${title}, ${shortDescription}. Persian instrument for sale in north London.`}
+  description={`${title}, ${shortDescription}. ${family === 'saz' ? `Turkish bağlama${specs.origin ? `, made in ${specs.origin}` : ''}` : 'Persian instrument'} for sale in north London.`}
   jsonLd={productJsonLd}
   ogImage={photoUrls[0] ?? undefined}
 >
@@ -95,6 +103,7 @@ const productJsonLd = {
               alt={title}
               class="main-photo"
               data-lightbox={mainPhoto}
+              data-lightbox-group="instrument"
               style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-md);margin-bottom:10px;cursor:zoom-in;"
             />
           ) : (
@@ -110,6 +119,7 @@ const productJsonLd = {
                   src={url}
                   alt={`${title}, view ${i + 2}`}
                   data-lightbox={url}
+                  data-lightbox-group="instrument"
                   style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;cursor:zoom-in;"
                 />
               ))}
@@ -126,7 +136,7 @@ const productJsonLd = {
           <h1 class="serif" style="font-size:26px;font-weight:500;color:var(--accent);margin-bottom:0.25rem;">{title}</h1>
           <p style="font-size:13px;color:var(--text-secondary);margin-bottom:1rem;">
             {isSold
-              ? `Sold${soldYear ? ` · ${soldYear}` : ''} · This piece has found a new home.`
+              ? `Sold${soldYear ? ` · ${soldYear}` : ''}${specs.origin ? ` · Made in ${specs.origin}` : ''} · This piece has found a new home.`
               : availabilityLine}
           </p>
           {!isSold && (
@@ -145,6 +155,7 @@ const productJsonLd = {
               <p class="section-label">Specifications</p>
               <table class="spec-table">
                 <tbody>
+                  {specs.origin    && <tr><td>Made in</td><td>{specs.origin}</td></tr>}
                   {specs.body      && <tr><td>Body</td><td>{specs.body}</td></tr>}
                   {specs.neck      && <tr><td>Neck</td><td>{specs.neck}</td></tr>}
                   {specs.face      && <tr><td>Face</td><td>{specs.face}</td></tr>}
