@@ -26,7 +26,7 @@ export default defineType({
     }),
     defineField({
       name: 'family',
-      title: 'Instrument type',
+      title: 'Instrument type (or the instrument an accessory goes with)',
       type: 'string',
       options: {
         list: [
@@ -43,6 +43,14 @@ export default defineType({
         layout: 'dropdown',
       },
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'isAccessory',
+      title: 'Accessory',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Tick for cases, strings, mezrabs and the like. It then shows under Accessories as well as under the instrument chosen above (pick "Other" if it goes with none in particular).',
     }),
     defineField({
       name: 'status',

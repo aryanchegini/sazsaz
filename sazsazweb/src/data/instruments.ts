@@ -5,6 +5,8 @@ export interface Instrument {
   title: string;
   slug: string;
   family: InstrumentFamily;
+  /** Case, strings, etc. Listed under `family` and under Accessories. */
+  isAccessory?: boolean;
   status: InstrumentStatus;
   shortDescription: string;
   price?: number;

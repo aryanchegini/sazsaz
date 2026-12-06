@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { instrument, size = 'normal' } = Astro.props;
-const { title, slug, family, status, shortDescription, price, quantity, soldYear, photos, publishedAt } = instrument;
+const { title, slug, family, isAccessory, status, shortDescription, price, quantity, soldYear, photos, publishedAt } = instrument;
 const priceLabel = price != null ? `£${price.toLocaleString('en-GB')}` : 'Enquire for price';
 
 // First uploaded photo (if any) becomes the card image; otherwise the placeholder shows.
@@ -29,6 +29,8 @@ const isNew =
     href={`/shop/${slug}`}
     class="card-bordered instrument-card"
     data-family={family}
+    data-accessory={isAccessory ? 'true' : undefined}
+    data-quantity={quantity ?? 1}
     style="text-decoration:none;color:inherit;display:block;"
   >
     <div style="position:relative;">

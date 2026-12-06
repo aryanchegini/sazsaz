@@ -4,6 +4,7 @@ import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import InstrumentCard from '../../components/InstrumentCard.astro';
 import { getAllAvailable, getAllPast } from '../../lib/queries';
+import type { Instrument } from '../../data/instruments';
 import { urlFor } from '../../lib/sanity';
 import { getImage } from 'astro:assets';
 import { baglamaCategory } from '../../data/baglama-setup';
@@ -23,7 +24,18 @@ const families = [
   { label: 'Tonbak',    fa: 'تنبک',   value: 'tonbak',    crop: '50% 50%' },
   { label: 'Santur',    fa: 'سنتور',  value: 'santur',    crop: '50% 50%' },
   { label: 'Kamancheh', fa: 'کمانچه', value: 'kamancheh', crop: '50% 80%' },
+  { label: 'Accessories', fa: 'لوازم', value: 'accessory', crop: '50% 50%' },
 ];
+
+// The Accessories tile gathers every accessory; an instrument tile shows that
+// instrument's listings, including the accessories that go with it.
+const inTile = (i: Instrument, tile: string) =>
+  tile === 'accessory' ? !!i.isAccessory : i.family === tile;
+
+// Counts add up quantities, so three identical cases count as three.
+// An instrument tile's count is instruments only: "2 available" under Tar
+// means two tars, even if a tar case is listed there too.
+const stock = (list: Instrument[]) => list.reduce((sum, i) => sum + (i.quantity ?? 1), 0);
 
 // Curated category photographs live in src/assets/categories as
 // "category-<family>.jpg" (or .jpeg/.png/.webp) — drop a new one in and it is picked up and optimised
@@ -46,7 +58,7 @@ const photoPool = [...availableInstruments, ...pastInstruments];
 const tiles = await Promise.all(
   families.map(async (f) => {
     const own = curatedFor(f.value);
-    const listing = photoPool.find((i) => i.family === f.value && i.photos?.[0]);
+    const listing = photoPool.find((i) => inTile(i, f.value) && i.photos?.[0]);
     // Resized but not cropped — the square crop happens in CSS, so the `crop`
     // offset above can choose which part of the instrument survives it.
     const photo = own
@@ -57,7 +69,11 @@ const tiles = await Promise.all(
     return {
       ...f,
       photo,
-      count: availableInstruments.filter((i) => i.family === f.value).length,
+      count: stock(
+        availableInstruments.filter((i) =>
+          inTile(i, f.value) && (f.value === 'accessory' || !i.isAccessory),
+        ),
+      ),
     };
   }),
 );
@@ -108,7 +124,7 @@ const tiles = await Promise.all(
 
     <!-- Available now -->
     <section class="section">
-      <p class="section-label" id="available-label">Available now ({availableInstruments.length} {availableInstruments.length === 1 ? 'piece' : 'pieces'})</p>
+      <p class="section-label" id="available-label">Available now ({stock(availableInstruments)} {stock(availableInstruments) === 1 ? 'piece' : 'pieces'})</p>
       <div class="grid-3" id="instrument-grid">
         {availableInstruments.map((instrument) => (
           <InstrumentCard instrument={instrument} />
@@ -222,16 +238,24 @@ const tiles = await Promise.all(
 
   function applyFilter(filter: string) {
     let visible = 0;
+    let pieces = 0;
     cards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.family === filter;
+      const match =
+        filter === 'all' ||
+        (filter === 'accessory'
+          ? card.dataset.accessory === 'true'
+          : card.dataset.family === filter);
       card.style.display = match ? '' : 'none';
-      if (match) visible++;
+      if (match) {
+        visible++;
+        pieces += Number(card.dataset.quantity ?? 1);
+      }
     });
 
     // Heading always shows for the selected category, with a matching count —
     // including "Available now (0 pieces)" when a category has none.
     if (availableLabel) {
-      availableLabel.textContent = `Available now (${visible} ${visible === 1 ? 'piece' : 'pieces'})`;
+      availableLabel.textContent = `Available now (${pieces} ${pieces === 1 ? 'piece' : 'pieces'})`;
     }
 
     if (baglamaNote) baglamaNote.hidden = !(filter === 'saz' && visible > 0);

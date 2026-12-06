@@ -37,7 +37,7 @@ const availabilityLine = [
 
 const allAvailable = await getAllAvailable();
 const related = allAvailable
-  .filter((i) => i.family === family && i.slug !== slug)
+  .filter((i) => i.family === family && !i.isAccessory && i.slug !== slug)
   .slice(0, 3);
 
 const familyLabel = family.charAt(0).toUpperCase() + family.slice(1);
