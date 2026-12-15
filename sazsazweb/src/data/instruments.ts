@@ -26,6 +26,7 @@ export interface Instrument {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   photos?: any[];
   audioClip?: string;
+  demoVideo?: string;
   soldYear?: number;
   publishedAt: string;
 }
