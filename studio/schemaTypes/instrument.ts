@@ -121,6 +121,15 @@ export default defineType({
       options: { accept: 'audio/*' },
     }),
     defineField({
+      name: 'demoVideo',
+      title: 'Demo video (optional)',
+      type: 'file',
+      description:
+        'A short clip of the instrument being played. Use MP4 (H.264), ideally under a minute and under 30 MB. ' +
+        'iPhone .mov files may not play for every visitor, so export as MP4 first.',
+      options: { accept: 'video/mp4,video/webm' },
+    }),
+    defineField({
       name: 'specs',
       title: 'Specifications',
       type: 'object',

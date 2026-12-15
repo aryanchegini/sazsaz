@@ -22,6 +22,7 @@ function fromSanity(doc: Record<string, unknown>): Instrument {
     description:      (doc.description as string) ?? '',
     specs:            (doc.specs as Instrument['specs']) ?? {},
     audioClip:        doc.audioClipUrl as string | undefined,
+    demoVideo:        doc.demoVideoUrl as string | undefined,
     soldYear:         doc.soldYear as number | undefined,
     publishedAt:      doc.publishedAt as string,
     // Attach raw Sanity image array so components can call urlFor()
@@ -95,6 +96,7 @@ export async function getInstrumentBySlug(slug: string): Promise<Instrument | nu
       description,
       photos,
       "audioClipUrl": audioClip.asset->url,
+      "demoVideoUrl": demoVideo.asset->url,
       specs,
       soldYear,
       publishedAt
